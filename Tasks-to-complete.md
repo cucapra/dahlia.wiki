@@ -2,7 +2,7 @@
 
 This is a list of features to be implemented.
 
-## Basic Language Features
+## Interpreter Features
 
 - [X] Variable assignment
 - [ ] Basic types
@@ -32,11 +32,8 @@ This is a list of features to be implemented.
   + [ ] Index types
   + [ ] Affine types
 
-## Housekeeping/Bugs to Fix
-
-- [ ] Fix shift reduce conflicts in parser
-- [ ] Clean up type checker
-- [ ] Clean up interpreter
+## Parser/Lexer
+- [ ] Fix shift-reduce conflicts
 
 ## Compiler
 
