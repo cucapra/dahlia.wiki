@@ -2,8 +2,15 @@
 
 This is a list of features to be implemented.
 
-## Basic Features
+## Basic Language Features
 
+- [X] Variable assignment
+- [ ] Basic types
+  + [X] ints
+  + [X] bools
+  + [ ] strings
+- [X] Ranges
+- [X] For loops over a range
 - [X] Unroll keyword
 - [X] Arrays
   + [X] Initialization
