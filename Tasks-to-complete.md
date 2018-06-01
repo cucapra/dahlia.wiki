@@ -11,7 +11,6 @@ This is a list of features to be implemented.
   + [ ] strings
 - [X] Ranges
 - [X] For loops over a range
-- [X] Unroll keyword
 - [X] Arrays
   + [X] Initialization
   + [X] Access
@@ -25,7 +24,6 @@ This is a list of features to be implemented.
 
 ## Type Features
 
-- [ ] Type annotations
 - [ ] Memory types
   + [ ] Array banking
   + [ ] Two index form
@@ -33,7 +31,10 @@ This is a list of features to be implemented.
   + [ ] Affine types
 
 ## Parser/Lexer
+
 - [ ] Fix shift-reduce conflicts
+- [X] Unroll keyword
+- [ ] Type annotations
 
 ## Compiler
 
