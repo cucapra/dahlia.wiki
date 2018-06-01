@@ -9,9 +9,12 @@ This is a list of features to be implemented.
   + [X] Initialization
   + [X] Access
   + [X] Updates
-- Conditionals
+- [ ] Conditionals
   + [X] If statement
   + [ ] Else/Else if
+- [ ] Binary operations
+  + [ ] Boolean ops (and, or, not)
+  + [ ] More arithmetic
 
 ## Type Features
 
@@ -33,5 +36,6 @@ This is a list of features to be implemented.
 ## Documentation
 
 - [ ] Write formalism
+- [ ] Comment interface files
 
 ## Testing
