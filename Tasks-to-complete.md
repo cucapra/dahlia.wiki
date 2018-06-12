@@ -25,8 +25,8 @@ This is a list of features to be implemented.
 ## Type Features
 
 - [ ] Bank Access
-  + Explicit (bank to access provided statically)
-  + Implicit (use idx type)
+  + [ ] Explicit (bank to access provided statically)
+  + [ ] Implicit (use idx type)
 - [ ] Affine type to limit array accesses
 - [ ] Explicit muxing
 - [ ] Memory Polymorphism
