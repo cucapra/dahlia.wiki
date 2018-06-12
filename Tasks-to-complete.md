@@ -24,15 +24,17 @@ This is a list of features to be implemented.
 
 ## Type Features
 
-- [ ] Memory types
-  + [ ] Array banking
-  + [ ] Two index form
-  + [ ] Index types
-  + [ ] Affine types
+- [ ] Bank Access
+  + Explicit (bank to access provided statically)
+  + Implicit (use idx type)
+- [ ] Affine type to limit array accesses
+- [ ] Explicit muxing
+- [ ] Memory Polymorphism
+- [ ] FIFO access constraints
 
 ## Parser/Lexer
 
-- [ ] Fix shift-reduce conflicts
+- [ ] Fix shift-reduce conflict
 - [X] Unroll keyword
 - [ ] Type annotations
 
