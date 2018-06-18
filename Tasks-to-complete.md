@@ -19,15 +19,14 @@ This is a list of features to be implemented.
   + [X] If statement
   + [ ] Else/Else if
 - [ ] Binary operations
-  + [ ] Boolean ops (and, or, not)
+  + [X] Boolean ops (and, or)
   + [ ] More arithmetic
 
 ## Type Features
 
 - [ ] Bank Access
-  + [ ] Explicit (bank to access provided statically)
+  + [X] Explicit (bank to access provided statically)
   + [ ] Implicit (use idx type)
-- [ ] Affine type to limit array accesses
 - [ ] Explicit muxing
 - [ ] Memory Polymorphism
 - [ ] FIFO access constraints
@@ -39,6 +38,10 @@ This is a list of features to be implemented.
 - [ ] Type annotations
 
 ## Compiler
+
+- [ ] Convert array accesses to C
+  + [X] Explicit bank access
+  + [ ] Implicit bank access
 
 ## Documentation
 
