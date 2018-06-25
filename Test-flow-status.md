@@ -66,10 +66,11 @@ The next step will be to refine our support for unrolled loops:
 
   Generate the proper `#pragma`s to unroll loops. Perhaps this is already working? I'm not sure.
 
-- [ ] Avoid an off-by-one error.
+- [x] ~Avoid an off-by-one error.~
 
   Sachille noticed that there might be a bug in the loop bounds in the generated C code: the end should perhaps be n (the size of the array) instead of n-1?
-  I think it's not a bug, but something I mistook in semantics. In seashell we create a for loop as `for (let i = 0..N)`. I felt this would intuitively mean `i={0,1,..,N-1,N}` but only later came to terms that it's `i={0,1,..,N-1}`.
+  
+  I think it's not a bug, but something I mistook in semantics. In Seashell we create a for loop as `for (let i = 0..N)`. I felt this would intuitively mean `i={0,1,..,N-1,N}` but only later came to terms that it's `i={0,1,..,N-1}`.
 
 - [ ] Emit simple array indices in generated code.
 
