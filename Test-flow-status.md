@@ -62,15 +62,34 @@ As an intermediate goal, we'll run a [version of vsadd without unrolling][vsadd_
 At this point, we should be able to support a fairly satisfying version of [the non-unrolled vsadd example][vsadd_nrl].
 The next step will be to refine our support for unrolled loops:
 
-_2. Support unroll with factor_
+- [ ] Support loop unrolling with an arbitrary factor.
 
-_3. Set range in for loop (Should it be size of array (n) or (n-1)?)_
+  Generate the proper `#pragma`s to unroll loops. Perhaps this is already working? I'm not sure.
 
-_4. Fold array accesses within the loop to a single index_
+- [ ] Avoid an off-by-one error.
 
-In order to make sure data is not streamed,
+  Sachille noticed that there might be a bug in the loop bounds in the generated C code: the end should perhaps be n (the size of the array) instead of n-1?
+  **Sachille: Can you add more details here?**
 
-_6. Explicitly specify no streaming for vsadd like loop structure_
+- [ ] Emit simple array indices in generated code.
+
+  You can see in the [current output from the tool](https://github.com/cucapra/seashell/blob/master/examples/vsadd.md#intermediate-hls-input) that the code generator is currently emitting explicit array indexing expressions like `c[0+2*i]`. In unrolled loops, we can rely on the backend HLS tool to do the indexing for us, so the generated indexing expressions can look very simple, like `c[i]`.
+
+To finish off this sub-milestone, we will want to deal provisionally with streaming by sidestepping:
+
+- [ ] Generate `#pragma`s that disable streaming.
+
+  HLS tools are very eager to set up hardware that *streams* data into the accelerator instead of loading it all at once. To isolate the effects of streaming vs. other hardware changes, we would like to limit this eagerness so we can be sure we get a non-streamed design (i.e., one that loads the vector arguments into on-chip memories all at once).
+
+  We hope this should be easy:
+
+  - [ ] Sachille needs to figure out which magical pragmas we can generate to get non-streaming access.
+  - [ ] Once we have that, Ted can generate this pragma by default.
+
+After this (perhaps as part of the next milestone), it would be awesome to enable streaming optionally!
+We will need to invent syntax and type constraints that reflect how streaming access is implemented.
+For example, maybe we can direct the HLS tool to stream in `B` bytes at a time; we will need to add constraints to the type system to ensure that the code accesses each `B`-sized block of the input in order.
+(But accesses *within* each block might occur out of order.)
 
 ## Stage 2: Matrix/Matrix Multiplication
 
