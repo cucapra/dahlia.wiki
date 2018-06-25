@@ -69,7 +69,7 @@ The next step will be to refine our support for unrolled loops:
 - [ ] Avoid an off-by-one error.
 
   Sachille noticed that there might be a bug in the loop bounds in the generated C code: the end should perhaps be n (the size of the array) instead of n-1?
-  **Sachille: Can you add more details here?**
+  I think it's not a bug, but something I mistook in semantics. In seashell we create a for loop as `for (let i = 0..N)`. I felt this would intuitively mean `i={0,1,..,N-1,N}` but only later came to terms that it's `i={0,1,..,N-1}`.
 
 - [ ] Emit simple array indices in generated code.
 
