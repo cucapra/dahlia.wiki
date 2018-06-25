@@ -10,6 +10,10 @@ _1. Check if C output is valid_
 
 _5. Include function name, argument, void/return type through seashell_
 
+_6. Limited flexibility to select between selected data types?_
+
+_7. Flexibility to specify data type/ or opt for a default?_
+
 In order to run complete vsadd, unrolling is needed. Needful for that would be,
 
 _2. Support unroll with factor_
