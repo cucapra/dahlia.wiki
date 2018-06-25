@@ -6,6 +6,8 @@ The goal is to run [vsadd](https://github.com/cucapra/seashell/blob/master/examp
 
 Intermediate goal is [vsadd with no unroll](https://github.com/cucapra/seashell/blob/master/examples/vsadd_nrl).
 
+***
+
 _1. Check if C output is valid_
 
 _5. Include function name, argument, void/return type through seashell_
