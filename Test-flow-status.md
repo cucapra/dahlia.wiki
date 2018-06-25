@@ -7,9 +7,13 @@ The primary language features we're focusing on here are memory banking and unro
 
 ## Stage 1: Vector/Scalar Add and Vector/Vector Add
 
-The first goal in this stage is to run the [vsadd](https://github.com/cucapra/seashell/blob/master/examples/vsadd) example, which has both banking and unrolling.
-It should then be straightforward to run the similar [vvadd](https://github.com/cucapra/seashell/blob/master/examples/vvadd).
-As an intermediate goal, we'll run a [version of vsadd without unrolling](https://github.com/cucapra/seashell/blob/master/examples/vsadd_nrl).
+The first goal in this stage is to run the [vsadd][] example, which has both banking and unrolling.
+It should then be straightforward to run the similar [vvadd][].
+As an intermediate goal, we'll run a [version of vsadd without unrolling][vsadd_nrl].
+
+[vsadd]: https://github.com/cucapra/seashell/blob/master/examples/vsadd
+[vvadd]: https://github.com/cucapra/seashell/blob/master/examples/vvadd
+[vsadd_nrl]: https://github.com/cucapra/seashell/blob/master/examples/vsadd_nrl
 
 - [x] Generate valid C output.
 
@@ -33,11 +37,30 @@ As an intermediate goal, we'll run a [version of vsadd without unrolling](https:
   So it's important to have an easy way to switch a program between different numerical representations.
   (The idea is that the programmer might try a few different number types, running the program on test inputs each time to see if the precision is good enough, and then select the smallest size that yields good overall output accuracy.)
 
-_6. Limited flexibility to select between selected data types?_
+  From a language design perspective, this is a surprisingly deep topic.
+  Eventually, we probably want to add parametric polymorphism, so every function (or every module) can be instantiated with a different (set of) types depending on how it's used.
+  For example, there might be a polymorphic `vsadd` function where a program could use both `vsadd<int16>` and `vsadd<int32>` to get vector/scalar adds for different data types.
+  To make things more complicated, we'll need to handle *relative* data sizes: for example, we might want to say "this variable is twice the width of that variable" or "this variable is one bit wider than that variable."
 
-_7. Flexibility to specify data type/ or opt for a default?_
+  For now, let's keep it simple and add *type aliases*, which are similar to C's `typedef` statement. Seashell will support syntax like `type <id> = <type>`, which creates an alias for `<type>` named `<id>`. This way, a program can use something like:
 
-In order to run complete vsadd, unrolling is needed. Needful for that would be,
+      type NumT = int32;
+
+  and then use `NumT` everywhere to declare variables. This way, they can just change one line of code to adjust the entire design to work on a different data type.
+
+  Here's our to-do list:
+
+  - [ ] Add type alias statements to the language.
+  - [ ] Adjust the type checker to work with type aliases the same way as with concrete types.
+  - [ ] Eliminate type aliases in the compiler: i.e., the generated code should have concrete types.
+
+<!--
+6. Limited flexibility to select between selected data types?
+7. Flexibility to specify data type/ or opt for a default?
+-->
+
+At this point, we should be able to support a fairly satisfying version of [the non-unrolled vsadd example][vsadd_nrl].
+The next step will be to refine our support for unrolled loops:
 
 _2. Support unroll with factor_
 
