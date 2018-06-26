@@ -27,7 +27,7 @@ As an intermediate goal, we'll run a [version of vsadd without unrolling][vsadd_
 
   Here's what we'll need to do:
 
-  - [ ] Change the Seashell syntax to allow code written inside C-like function definitions.
+  - [X] Change the Seashell syntax to allow code written inside C-like function definitions.
   - [ ] These function should have parameters and return types.
   - [ ] Add function call expressions so functions can call each other. (But probably not themselves---there's no need to handle recursion at the moment.)
 
