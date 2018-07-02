@@ -83,14 +83,18 @@ The next step will be to refine our support for unrolled loops:
 
 To finish off this sub-milestone, we will want to deal provisionally with streaming by sidestepping:
 
-- [ ] Generate `#pragma`s that disable streaming.
+- [X] ~Generate `#pragma`s that disable streaming.~
 
   HLS tools are very eager to set up hardware that *streams* data into the accelerator instead of loading it all at once. To isolate the effects of streaming vs. other hardware changes, we would like to limit this eagerness so we can be sure we get a non-streamed design (i.e., one that loads the vector arguments into on-chip memories all at once).
 
+  SDx creates a non streaming interface by default. From the descriptions in the documentation, the implication is RAM interface is not designed for streaming and an array by default is provided a RAM interface.
+
   We hope this should be easy:
 
-  - [ ] Sachille needs to figure out which magical pragmas we can generate to get non-streaming access.
-  - [ ] Once we have that, Ted can generate this pragma by default.
+  - [X] Sachille needs to figure out which magical pragmas we can generate to get non-streaming access.  
+The task now becomes the magical pragmas for streaming, as this has to be explicit. This seems to have several stages, streaming system port can be specified and data mover can be explicitly made a FIFO. Some tests with the latter shows the design streaming at 1 data per time. More tests needed to figure out how to make it to larger block streaming.
+  - [X] ~Once we have that, Ted can generate this pragma by default.~  
+No pragmas would create a non-streaming to the best of my (Sachille) understanding. So I removed this task unless I can verify otherwise.
 
 After this (perhaps as part of the next milestone), it would be awesome to enable streaming optionally!
 We will need to invent syntax and type constraints that reflect how streaming access is implemented.
