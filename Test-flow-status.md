@@ -19,7 +19,7 @@ As an intermediate goal, we'll run a [version of vsadd without unrolling][vsadd_
 
   We can generate [reasonable C code](https://github.com/cucapra/seashell/blob/master/examples/vsadd.md#intermediate-hls-input) from the *non-unrolled* code that seems to produce the right output. :tada:
 
-- [ ] Functions.
+- [X] Functions.
 
   To run the C code through the SDSoC compiler, we need to link together C code written for the host (i.e., the CPU) and HLS-ified C code for the FPGA kernel.
   The current plan is to provide manually-written host code in a separate file.
@@ -28,10 +28,10 @@ As an intermediate goal, we'll run a [version of vsadd without unrolling][vsadd_
   Here's what we'll need to do:
 
   - [X] Change the Seashell syntax to allow code written inside C-like function definitions.
-  - [ ] These function should have parameters and return types.
-  - [ ] Add function call expressions so functions can call each other. (But probably not themselves---there's no need to handle recursion at the moment.)
+  - [X] These function should have parameters and return types (edit: decided for now to not have return statements)
+  - [X] Add function call expressions so functions can call each other. (But probably not themselves---there's no need to handle recursion at the moment.)
 
-- [ ] Type variables.
+- [X] Type variables.
 
   Numeric data types can have a surprisingly large impact on hardware efficiency: a design that operates on 16-bit numbers might be up to twice as big as one that operates on 32-bit numbers, for example.
   So it's important to have an easy way to switch a program between different numerical representations.
@@ -50,9 +50,9 @@ As an intermediate goal, we'll run a [version of vsadd without unrolling][vsadd_
 
   Here's our to-do list:
 
-  - [ ] Add type alias statements to the language.
-  - [ ] Adjust the type checker to work with type aliases the same way as with concrete types.
-  - [ ] Eliminate type aliases in the compiler: i.e., the generated code should have concrete types.
+  - [X] Add type alias statements to the language.
+  - [X] Adjust the type checker to work with type aliases the same way as with concrete types.
+  - [X] Eliminate type aliases in the compiler: i.e., the generated code should have concrete types.
 
 <!--
 6. Limited flexibility to select between selected data types?
@@ -65,6 +65,9 @@ The next step will be to refine our support for unrolled loops:
 - [ ] Support loop unrolling with an arbitrary factor.
 
   Generate the proper `#pragma`s to unroll loops. Perhaps this is already working? I'm not sure.
+  Currently the emitted code generates an unroll pragma. For explicit array access, typechecking is implemented: that is, bank accesses are limited. For implicit access,
+  wondering the best way to think about it - if we're allowing dynamic array access, what index values are allowed? Is something like ```i*2``` allowed? In that case, does
+  the compiler need to do some evaluating?
 
 - [x] ~Avoid an off-by-one error.~
 
@@ -72,7 +75,9 @@ The next step will be to refine our support for unrolled loops:
   
   I think it's not a bug, but something I mistook in semantics. In Seashell we create a for loop as `for (let i = 0..N)`. I felt this would intuitively mean `i={0,1,..,N-1,N}` but only later came to terms that it's `i={0,1,..,N-1}`.
 
-- [ ] Emit simple array indices in generated code.
+  edit: now is i={0,1,..,N-1,N}.
+
+- [X] Emit simple array indices in generated code.
 
   You can see in the [current output from the tool](https://github.com/cucapra/seashell/blob/master/examples/vsadd.md#intermediate-hls-input) that the code generator is currently emitting explicit array indexing expressions like `c[0+2*i]`. In unrolled loops, we can rely on the backend HLS tool to do the indexing for us, so the generated indexing expressions can look very simple, like `c[i]`.
 
