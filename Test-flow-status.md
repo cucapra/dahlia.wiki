@@ -59,7 +59,7 @@ As an intermediate goal, we'll run a [version of vsadd without unrolling][vsadd_
 7. Flexibility to specify data type/ or opt for a default?
 -->
 
-### Minor debugging needed for non-unrolled vsadd example
+Minor debugging needed for non-unrolled vsadd example
 
 Current result
 
@@ -81,6 +81,60 @@ void madd(int *a, b, int *c) {
 
 - [x] ~Some method to input array size?~  
   ArraySize already exists in seashell.  
+
+*** 
+### Design decision to make  
+- [ ] Specifying array size in seashell
+
+There are two designs accepted by HLS
+
+  1. Using size in arguments  
+```
+void madd(float a[1024], float b[1024], float c[1024]) {
+//      #pragma HLS ARRAY_PARTITION variable=a factor=32
+//      #pragma HLS ARRAY_PARTITION variable=b factor=32
+//      #pragma HLS ARRAY_PARTITION variable=c factor=32
+        for (int i = 0; i <= 1023; i += 1) {
+//              #pragma HLS UNROLL factor=32
+                c[i] = a[i]+b[i];
+        }
+}
+```
+
+ 2. Using pragmas  
+```
+#pragma SDS data copy(a[0:1024],b[0:1024],c[0:1024])
+#pragma SDS data access_pattern(a:SEQUENTIAL,b:SEQUENTIAL,c:SEQUENTIAL)
+void madd(float *a, float *b, float *c) {
+//      #pragma HLS ARRAY_PARTITION variable=a factor=32
+//      #pragma HLS ARRAY_PARTITION variable=b factor=32
+//      #pragma HLS ARRAY_PARTITION variable=c factor=32
+        for (int i = 0; i <= 1023; i += 1) {
+//              #pragma HLS UNROLL factor=32
+                c[i] = a[i]+b[i];
+        }
+}
+```
+
+However, weirdly these designs are different. The closest I could simulate with the latter from the first is,
+```
+#pragma SDS data access_pattern(a:SEQUENTIAL,b:SEQUENTIAL,c:SEQUENTIAL)
+void madd(float a[1024], float b[1024], float c[1024]) {
+//      #pragma HLS ARRAY_PARTITION variable=a factor=32
+//      #pragma HLS ARRAY_PARTITION variable=b factor=32
+//      #pragma HLS ARRAY_PARTITION variable=c factor=32
+        for (int i = 0; i <= 1023; i += 1) {
+//              #pragma HLS UNROLL factor=32
+                c[i] = a[i]+b[i];
+        }
+}
+```
+
+And a design with RANDOM access pattern with pointers fails with and without data copy pragma.
+
+I also think the design we need is RANDOM data access pattern to simulate data explicitly being copied over. [pragma list](https://github.coecis.cornell.edu/sa2257/autosdx/wiki/Pragma-list#access_patternarraynamepattern)
+
+Thus a timely prudent decision might be to use 1st design point.
 
 At this point, we should be able to support a fairly satisfying version of [the non-unrolled vsadd example][vsadd_nrl].
 The next step will be to refine our support for unrolled loops:
