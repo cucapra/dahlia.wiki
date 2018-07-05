@@ -73,7 +73,7 @@ void madd(int *a, b, int *c) {
 ```
 
 - [X] Data type for non array arguments (`int b` above)
-- [ ] Possibly use float data type
+- [X] Possibly use float data type
 - [ ] Insert array partition pragma
 - [ ] Multiplying factor should reflect loop factor
 
