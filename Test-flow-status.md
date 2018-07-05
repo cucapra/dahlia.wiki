@@ -74,6 +74,7 @@ void madd(int *a, b, int *c) {
 
 - [ ] Data type for non array arguments (`int b` above)
 - [ ] Possibly use float data type
+- [ ] Insert array partition pragma
 - [ ] Multiplying factor should reflect loop factor
 
   i.e. if looping by a factor of 2, it can be arr[0*2 + i] or [0 + ArraySize/2*i] depending on the interleaving. This is accurate for the above example, but when I change the array factor to 4, multiplier doesn't change to say 2, assuming array size is 10. But this probably requires ArraySize?
@@ -89,6 +90,8 @@ The next step will be to refine our support for unrolled loops:
   Currently the emitted code generates an unroll pragma. For explicit array access, typechecking is implemented: that is, bank accesses are limited. For implicit access,
   wondering the best way to think about it - if we're allowing dynamic array access, what index values are allowed? Is something like ```i*2``` allowed? In that case, does
   the compiler need to do some evaluating?
+
+- [ ] Automated test flow for vs/vvadd example DSE (Sachille)
 
 - [x] ~Avoid an off-by-one error.~
 
