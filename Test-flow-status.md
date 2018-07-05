@@ -75,7 +75,7 @@ void madd(int *a, b, int *c) {
 - [X] Data type for non array arguments (`int b` above)
 - [X] Possibly use float data type
 - [ ] Insert array partition pragma
-- [ ] Multiplying factor should reflect ~loop~ banking factor
+- [X] Multiplying factor should reflect ~loop~ banking factor
 
   i.e. if looping by a factor of 2, it can be `arr[0*ArraySize/Banking + i]` or `[0 + Banking*i]` depending on the interleaving. This is accurate for the above example, but when I change the array factor to 4, multiplier doesn't change to say 2, assuming array size is 10. But this probably requires ArraySize?
 
