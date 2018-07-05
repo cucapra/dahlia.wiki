@@ -79,7 +79,8 @@ void madd(int *a, b, int *c) {
 
   i.e. if looping by a factor of 2, it can be arr[0*2 + i] or [0 + ArraySize/2*i] depending on the interleaving. This is accurate for the above example, but when I change the array factor to 4, multiplier doesn't change to say 2, assuming array size is 10. But this probably requires ArraySize?
 
-- [ ] Some method to input array size?   
+- [x] ~Some method to input array size?~  
+  ArraySize already exists in seashell.  
 
 At this point, we should be able to support a fairly satisfying version of [the non-unrolled vsadd example][vsadd_nrl].
 The next step will be to refine our support for unrolled loops:
