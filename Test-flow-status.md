@@ -136,6 +136,8 @@ I also think the design we need is RANDOM data access pattern to simulate data e
 
 Thus a timely prudent decision might be to use 1st design point.
 
+***
+
 At this point, we should be able to support a fairly satisfying version of [the non-unrolled vsadd example][vsadd_nrl].
 The next step will be to refine our support for unrolled loops:
 
