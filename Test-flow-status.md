@@ -84,7 +84,7 @@ void madd(int *a, b, int *c) {
 
 *** 
 ### Design decision to make  
-- [ ] Specifying array size in seashell
+- [X] Specifying array size in seashell
 
 There are two designs accepted by HLS
 
@@ -141,12 +141,9 @@ Thus a timely prudent decision might be to use 1st design point.
 At this point, we should be able to support a fairly satisfying version of [the non-unrolled vsadd example][vsadd_nrl].
 The next step will be to refine our support for unrolled loops:
 
-- [ ] Support loop unrolling with an arbitrary factor.
+- [X] Support loop unrolling with an arbitrary factor.
 
   Generate the proper `#pragma`s to unroll loops. Perhaps this is already working? I'm not sure.
-  Currently the emitted code generates an unroll pragma. For explicit array access, typechecking is implemented: that is, bank accesses are limited. For implicit access,
-  wondering the best way to think about it - if we're allowing dynamic array access, what index values are allowed? Is something like ```i*2``` allowed? In that case, does
-  the compiler need to do some evaluating?
 
 - [ ] Automated test flow for vs/vvadd example DSE (Sachille)
 
