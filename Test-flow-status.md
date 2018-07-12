@@ -206,7 +206,7 @@ There is a concern over the inconsistency of this: the explicit array access res
 
  - [ ] Prevent writing to the same address multiple times, which currently occurs when an unrolled access is written to a explicit integer access.
  - [ ] Implement a "+=" operator, which will involve some complications relating to accessing arrays.
- - [X] Handling multiple unrolled loops:
+ - [X] Handling multiple unrolled loops
  - [ ] Fuzziest goal: how to write a good matrix multiplication in Seashell
  - [ ] More descriptive error messages
 
