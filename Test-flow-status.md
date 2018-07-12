@@ -181,6 +181,29 @@ For example, maybe we can direct the HLS tool to stream in `B` bytes at a time; 
 
 ## Stage 2: Matrix/Matrix Multiplication
 
+There is an inconsistency with the different types of array accesses: with an explicit array access, one cannot read `a[0][i]` twice in the following example:
+```
+for (let i = 0..9) {
+  let x = a[0][i];
+  let z = a[0][i];
+}
+```
+Instead, one must use a local variable, like so:
+```
+for (let i = 0..9) {
+  let temp = a[0][i];
+  let x = temp;
+  let z = temp;
+}
+```
+Whereas we can access multiple values just fine with an implicit array access:
+```
+for (let i = 0..9) unroll 3 {
+  let x = a[i];
+}
+```
+There is a concern over the inconsistency of this: the explicit array access resembles the fine grained control available in Verilog, whereas the implicit access looks more like normal old HLS.
+
  - [ ] Prevent writing to the same address multiple times, which currently occurs when an unrolled access is written to a explicit integer access.
  - [ ] Implement a "+=" operator, which will involve some complications relating to accessing arrays.
  - [ ] Handling multiple unrolled loops
