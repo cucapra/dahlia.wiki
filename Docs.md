@@ -2,10 +2,39 @@
 
 This page describes the behavior and syntax of Seashell.
 
-##### Table of Contents  
+##### Table of Contents
+- [Types](#types)
+- [Assignment](#assignment)  
 - [Functions](#functions)
-- [Arrays](#arrays)  
+- [Arrays](#arrays)
+- [Loops](#loops)
 <a name="headers"/>
+
+## Types
+
+### Available Types
+- float
+- int
+- bool
+
+### Type Aliases
+Create a type alias like so:
+```
+type number = int;
+```
+Then `number` can be used in place of `int` anywhere in your program.
+
+## Assignment
+
+Assign an expression to a variable (no type declaration required):
+```
+let x = 2;
+```
+
+Reassign an expression to an already bound variable:
+```
+x := 5;
+```
 
 ## Functions
 Define a function with the following syntax:
@@ -44,9 +73,16 @@ for (let i = 0..9) {
 
 #### Implicit Access
 
-### Updates
+## Loops
 
-Updates use the following syntax:
+Loops have this syntax:
 ```
-a[0][i] := 2;
+for (let i = 0..9) {
+...
+}
 ```
+You can also specify an unrolling factor like this:
+```
+for (let i = 0..9) unroll 3 {
+...
+}
