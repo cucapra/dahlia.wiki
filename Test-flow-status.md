@@ -181,9 +181,9 @@ For example, maybe we can direct the HLS tool to stream in `B` bytes at a time; 
 
 ## Stage 2: Matrix/Matrix Multiplication
 
-[ ] Prevent writing to the same address multiple times, which currently occurs when an unrolled access is written to a explicit integer access.
-[ ] Implement a "+=" operator, which will involve some complications relating to accessing arrays.
-[ ] Handling multiple unrolled loops
-[ ] Fuzziest goal: how to write a good matrix multiplication in Seashell
+ - [ ] Prevent writing to the same address multiple times, which currently occurs when an unrolled access is written to a explicit integer access.
+ - [ ] Implement a "+=" operator, which will involve some complications relating to accessing arrays.
+ - [ ] Handling multiple unrolled loops
+ - [ ] Fuzziest goal: how to write a good matrix multiplication in Seashell
 
 ## Stage 3: Convolution
