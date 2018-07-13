@@ -178,6 +178,7 @@ For example, maybe we can direct the HLS tool to stream in `B` bytes at a time; 
 
 ## Stage 2: Matrix/Matrix Multiplication
 
+#### Array access inconsistency
 There is an inconsistency with the different types of array accesses: with an explicit array access, one cannot read `a[0][i]` twice in the following example:
 ```
 for (let i = 0..9) {
