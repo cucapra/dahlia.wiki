@@ -81,6 +81,12 @@ for (let i = 0..10) unroll 5 {
 }
 ```
 
+#### Constraints on Array Accesses
+
+For explicit access, you can only index into a particular bank **once**. This means that in the body of a for loop, the expression `a[0][1]` cannot appear more than once. It's overly restrictive, as it would be safe to access it multiple times for reads - to accomplish this, you'll need to make use of a local variable to store the array access read.
+
+For implicit access, say we have a loop that's unrolled 5 times: an implicit access like in the implicit access example would index into every single bank of the array at once, so no more array accesses would be permitted.
+
 ## Loops
 
 Loops have this syntax:
