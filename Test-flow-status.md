@@ -207,6 +207,7 @@ There is a concern over the inconsistency of this: the explicit array access res
  - [ ] Implement a "+=" operator, which will involve some complications relating to accessing arrays.
  - [X] Handling multiple unrolled loops
  - [ ] Fuzziest goal: how to write a good matrix multiplication in Seashell
+      - [ ] Intermediate step to come up with a hybrid loop  
  - [ ] More descriptive error messages
 
 ## Stage 3: Convolution
