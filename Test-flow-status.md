@@ -145,7 +145,7 @@ The next step will be to refine our support for unrolled loops:
 
   Generate the proper `#pragma`s to unroll loops. Perhaps this is already working? I'm not sure.
 
-- [ ] Automated test flow for vs/vvadd example DSE (Sachille)
+- [x] Automated test flow for vs/vvadd example DSE (Sachille)
 
 - [x] ~Avoid an off-by-one error.~
 
