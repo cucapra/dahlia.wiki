@@ -100,5 +100,6 @@ You can also specify an unrolling factor like this:
 for (let i = 0..9) unroll 3 {
   ...
 }
+```
 
 The `unroll` keyword will influence the type of `i`: `i` will become a special index type that represents several values at once. See the [access](#access) section.
