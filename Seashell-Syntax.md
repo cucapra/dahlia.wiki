@@ -73,6 +73,14 @@ for (let i = 0..9) {
 
 #### Implicit Access
 
+To implicitly access an array, you must use an unrolled loop (see [loops](#loops)). In the following example, array `a` is of size 10, and has a banking factor of 5. With this loop, we are able to index into every bank at once. In the first iteration we'll access the first element in each bank, and in the second and final iteration we'll access the second.
+
+```
+for (let i = 0..10) unroll 5 {
+  access(a[i]);
+}
+```
+
 ## Loops
 
 Loops have this syntax:
