@@ -1,0 +1,65 @@
+## 2018 July 11th
+
+-- Sachille
+
+### Things to note when accessing arrays in Seashell
+```
+func mmul(a: float[9] bank(3), b: float[9] bank(3), c: float[3] bank(1)) {
+
+  for (let i = 0..3) {
+    for (let j = 0..3) unroll 3 {
+      c[i] := a[i*3+j] + b[i*3+j];
+    }
+  }
+
+}
+```
+
+This example should fail because even though the unrolled version can be mapped on to hardware directly, unrolling would need some muxing. But that condition is not currently checked by  the type system. 
+
+However, this example fails in the current system because in order to use indexing of i, it needs to be static as i is unrolled. (Pointed out by Ted in Slack) This can be seen with the tests run on vvadd, [vvadd example](https://github.com/cucapra/seashell/blob/master/examples/docs/vvadd.md#2). Compare that with 1st instance which fails. 
+
+Therefore, it is important to note the two indexing methods in seashell, which are
+1. physical indexing i.e. `array c[static bank integer][variable or static integer bank index]`
+2. logical indexing i.e. `array c[logical index variable or static integer]`
+cannot be used interchangeably in loops.
+
+If a loop is not unrolled, the designer has to specify the bank. This is evident when arrays are banked. But this is necessary even when they are not. Therefore, _note any array used in a regular loop needs static banking_ i.e. for a non banked array `c[0][i]`.
+
+If a loop is banked, programmer can still use banked arrays, which can lead to issues such as 
+```
+for i = 1..n unroll K:
+  A[0][0] := i
+```
+being type checked by seashell. (Pointed out by Adrian in Slack)
+
+__This issue is avoided by using unroll in the non unrolled arrays.__ [Edited multaccess example](https://github.com/cucapra/seashell/blob/master/examples/docs/multaccess.md#2-exploiting-vvadd-behaviour-with-unroll-to-get-around-this)
+
+### How to deal with multiple write access issues?  
+
+The original expectation of the previous example is to highlight this issue, where unrolling the inner loop will force hardware to access the same element multiple times as write, forcing HLS to put some muxes to select the last access to write. However, this is a non-issue for array reads, as a single element can be fanned out to multiple computes. We arrived at a decision to restrict only writes and allow such reads in this example.
+
+## 2018 July 12th
+
+### Inconsistency between explicit and implicit access in terms of multiple read access  
+
+This approach does create in inconsistency between unrolled access and non-unrolled access, as non-unrolled bank access requires even reads to be single access as highlighted by Ted here, [inconsistency](https://github.com/cucapra/seashell/wiki/Test-flow-status#array-access-inconsistency). One motivation to maintain this inconsistency would be, programmer already aware of hardware duplication when using unroll, which allows implicit banking to add some more wires to propagate the read data. But in explicit access, programmer is aware of this multiple wires by using explicit local variables.   
+
+### Why do we need nested loops?  
+
+This led to the question, is it worthwhile to support nested loops, as a programmer, albeit with some difficulty, should be able to write the same program with one loop structure. The second nested loop issue being, handling multiple loop unrolls. This would lead to complex expressions within array indices, but would make type checking a single loop easier.  
+
+But it turns out, this benefit in terms of simple loop would be lost when type checking the array indices. Type systems are on the dumb side and would benefit from having simpler indices to operate with.  
+
+### How to deal with multi dimensional arrays in seashell
+
+With nested loop unrolling thus handled with 
+ * multiple access  
+ * nested loops 
+ * nested loop unrolling  
+
+the next issue is to handle compute-reduction (?) operations and a neat way to handle multi-dimensional logical arrays to bring them down to the physical arrays seashell has.  
+
+Issue with operations like += is that these require two access to the same memory element both as read and as write in the same operation. In hardware terms, this requires two registers (memory elements). I also need to understand more about why the implicit commutative property of + which is no longer followed in a += be a concern here. These operations can be handled with parallel compute and ultimately reduce method operators.  
+
+Then, concerning multi-dimensional arrays, 
