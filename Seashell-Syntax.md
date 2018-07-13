@@ -78,11 +78,11 @@ for (let i = 0..9) {
 Loops have this syntax:
 ```
 for (let i = 0..9) {
-...
+  ...
 }
 ```
 You can also specify an unrolling factor like this:
 ```
 for (let i = 0..9) unroll 3 {
-...
+  ...
 }
