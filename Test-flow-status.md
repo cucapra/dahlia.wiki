@@ -82,7 +82,6 @@ void madd(int *a, b, int *c) {
 - [x] ~Some method to input array size?~  
   ArraySize already exists in seashell.  
 
-*** 
 ### Design decision to make  
 - [X] Specifying array size in seashell
 
@@ -135,8 +134,6 @@ And a design with RANDOM access pattern with pointers fails with and without dat
 I also think the design we need is RANDOM data access pattern to simulate data explicitly being copied over. [pragma list](https://github.coecis.cornell.edu/sa2257/autosdx/wiki/Pragma-list#access_patternarraynamepattern)
 
 Thus a timely prudent decision might be to use 1st design point.
-
-***
 
 At this point, we should be able to support a fairly satisfying version of [the non-unrolled vsadd example][vsadd_nrl].
 The next step will be to refine our support for unrolled loops:
@@ -202,6 +199,8 @@ for (let i = 0..9) unroll 3 {
   let x = a[i];
 }
 ```
+
+*** 
 There is a concern over the inconsistency of this: the explicit array access resembles the fine grained control available in Verilog, whereas the implicit access looks more like normal old HLS.
 
  - [ ] Prevent writing to the same address multiple times, which currently occurs when an unrolled access is written to a explicit integer access.
