@@ -66,7 +66,7 @@ Then, concerning multi-dimensional arrays, logical dimensionality is at play for
 
 ## 2018 July 16th
 
-### Array partitioning seems to need the style of partitioning
+### Array partitioning seems to need different types of partitioning
 
 We have come to the conclusion we need nested loops and also that we need to support nested loop unrolling.
 ```
@@ -79,7 +79,12 @@ for (let i = 0..3) {
 }
 ```
 
-The current array partitioning we assume is interleaved partitioning, like this ![cyclic](https://photos.app.goo.gl/L2jhD6CfMSnV43tT8), which works alright for unrolling consecutive elements in single loop unroll.
+The current array partitioning we assume is interleaved partitioning, cyclical like this 
+
+| 0 3 6 | 1 4 7 | 2 5 8 |  
+| --- | --- | --- |  
+
+, which works alright for unrolling consecutive elements in single loop unroll.
 
 ```
 for (let j = 0..9) unroll 3 {
@@ -106,4 +111,54 @@ for (let j = 0..3) unroll 3 {
   c:= a[2*3+j];
 }
 ```
+
+which would need a banking in blocks like
+
+| 0 1 2 | 3 4 5 | 6 7 8 |  
+| --- | --- | --- |  
+
+Therefore, we need at least two types of banking (maybe 3 as HLS has, pg. 148 UG902 (v2018.2) June 6, 2018).
+
+Furthermore, considering an example like 
+```
+a: float[9] bank(3), b: float[9] bank(3), c: float[3] bank(1)
+
+for (let i = 0..3) {
+  for (let j = 0..3) unroll 3 {
+    c[i] := a[i*3+j] + b[i*3+j];
+  }
+}
+```
+
+this has further impact. Notice the arrays need to be banked cyclically for this access, validating the type check.
+
+However, if we change the code to,
+```
+a: float[9] bank(3), b: float[9] bank(3), c: float[3] bank(1)
+
+for (let i = 0..3) unroll 3 {
+  for (let j = 0..3) {
+    c[i] := a[i*3+j] + b[i*3+j];
+  }
+}
+```
+
+or 
+
+```
+a: float[9] bank(3), b: float[9] bank(3), c: float[3] bank(1)
+
+for (let i = 0..3) {
+  for (let j = 0..3) unroll 3 {
+    c[i] := a[j*3+i] + b[j*3+i];
+  }
+}
+```
+
+we need a blockwise partitioning. It also shows we need a mechanism to figure out whether the block partitioning we use is accurate.
+
+
+### Need a coherent method to access logically multi-D arrays
+
+
 
