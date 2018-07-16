@@ -63,3 +63,36 @@ the next issue is to handle compute-reduction (?) operations and a neat way to h
 Issue with operations like += is that these require two access to the same memory element both as read and as write in the same operation. In hardware terms, this requires two registers (memory elements). I also need to understand more about why the implicit commutative property of + which is no longer followed in a += be a concern here. These operations can be handled with parallel compute and ultimately reduce method operators.  
 
 Then, concerning multi-dimensional arrays, logical dimensionality is at play for applications such as matrix multiplication or convolution, but actual hardware arrays are 1D. However, hardware optimizations such as unrolling depend on this logical dimensionality as they dictate the access pattern and thus better locality. How this translation can be done is the question. It has some subtlety to it beyond that, which I need to refresh.  
+
+## 2018 July 16th
+
+### Array partitioning seems to need the style of partitioning
+
+We have come to the conclusion we need nested loops and also that we need to support nested loop unrolling.
+```
+a: float[9] bank(3), b: float[9] bank(3), c: float[3] bank(1)
+
+for (let i = 0..3) {
+  for (let j = 0..3) unroll 3 {
+    c[i] := a[i*3+j] + b[i*3+j];
+  }
+}
+```
+
+The current array partitioning we assume is interleaved partitioning which works alright for unrolling consecutive elements in single loop unroll.
+
+```
+for (let j = 0..9) unroll 3 {
+  c:= a[j];
+}
+```
+
+is equivalent to 
+
+```
+for (let j = 0..3) unroll 3 {
+  c:= a[j*3+0];
+  c:= a[j*3+1];
+  c:= a[j*3+2];
+}
+```
