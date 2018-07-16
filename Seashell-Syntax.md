@@ -31,7 +31,7 @@ Assign an expression to a variable (no type declaration required):
 let x = 2;
 ```
 
-Reassign an expression to an already bound variable:
+Reassignment:
 ```
 x := 5;
 ```
