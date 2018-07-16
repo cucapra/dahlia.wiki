@@ -71,6 +71,18 @@ for (let i = 0..9) {
 }
 ```
 
+In general, the bank accessor must be **static**. This means it should be a static int, usually. Another way to specify a bank accessor is with a loop variable in a **completely unrolled loop**. In the following example, `i` is an index type with completely static information, no dynamic; therefore it's a legal program.
+
+```
+for (let i  = 0..9) unroll 10 {
+
+  let x = a[i][0];
+
+}
+```
+
+You'll be able to use a dynamic value when the **mux** feature is implemented.
+
 #### Implicit Access
 
 To implicitly access an array, you must use an unrolled loop (see [loops](#loops)). In the following example, array `a` is of size 10, and has a banking factor of 5. With this loop, we are able to index into every bank at once. In the first iteration we'll access the first element in each bank, and in the second and final iteration we'll access the second.
