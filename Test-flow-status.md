@@ -205,10 +205,17 @@ for (let i = 0..9) unroll 3 {
 There is a concern over the inconsistency of this: the explicit array access resembles the fine grained control available in Verilog, whereas the implicit access looks more like normal old HLS.
 
  - [ ] Prevent writing to the same address multiple times, which currently occurs when an unrolled access is written to a explicit integer access.
+ - [ ] Examples for multiple write access
  - [ ] Implement a "+=" operator, which will involve some complications relating to accessing arrays.
  - [X] Handling multiple unrolled loops
  - [ ] Fuzziest goal: how to write a good matrix multiplication in Seashell
-      - [ ] Intermediate step to come up with a hybrid loop  
- - [ ] More descriptive error messages
+      - [ ] ~Intermediate step to come up with a hybrid loop~ 
+      - [x] Replacement for hybrid loop with an exception of variable array access for totally unrolled loops
+ - [ ] Comments
+ - [ ] Change syntax for physical access
+ - [ ] Come up with multi D implicit access representation
+ - [ ] Adding mux capability to seashell
+ - [ ] Come up with some mux examples  
+ - [x] More descriptive error messages
 
 ## Stage 3: Convolution
