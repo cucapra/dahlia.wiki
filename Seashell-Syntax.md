@@ -114,4 +114,4 @@ for (let i = 0..9) unroll 3 {
 }
 ```
 
-The `unroll` keyword will influence the type of `i`: `i` will become a special index type that represents several values at once. See the [access](#access) section.
+The `unroll` keyword will influence the type of `i`; indeed, it will become a special index type with a static component and a dynamic component - it'll represent multiple values simultaneously. See the [access](#access) section for information on its usage.
