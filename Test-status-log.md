@@ -79,7 +79,7 @@ for (let i = 0..3) {
 }
 ```
 
-The current array partitioning we assume is interleaved partitioning which works alright for unrolling consecutive elements in single loop unroll.
+The current array partitioning we assume is interleaved partitioning, like this ![cyclic](https://photos.app.goo.gl/L2jhD6CfMSnV43tT8), which works alright for unrolling consecutive elements in single loop unroll.
 
 ```
 for (let j = 0..9) unroll 3 {
@@ -96,3 +96,14 @@ for (let j = 0..3) unroll 3 {
   c:= a[j*3+2];
 }
 ```
+
+But the type system doesn't currently support an unrolling of the following nature,
+
+```
+for (let j = 0..3) unroll 3 {
+  c:= a[0*3+j];
+  c:= a[1*3+j];
+  c:= a[2*3+j];
+}
+```
+
