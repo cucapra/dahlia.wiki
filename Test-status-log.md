@@ -188,7 +188,20 @@ The parameters here are
 * intermediate index multiplier- _v_    
 * largest index multiplier- _w_  
 
-Array mapping is determined by _v_, _w_ and _p4_,_p6_,_p8_  
+Array mapping is determined by _p1_,_v_, _w_ and _p4_,_p6_,_p8_  
+
+Possible array definitions are,
+```
+# current version, declaring physical parameters
+a: float [32] bank(4);
+
+# new version with logical parameters
+a: float [2]:[4]bank(2):[4]bank(2);
+```
+
+Additional parameters for the possible new version,
+* dimension sizes- _d1_,_d2_,_d3_  
+* dimension banks- _b1_,_b2_,_b3_ 
 
 We'll consider _n_ to be the frames, therefore we have two frames each of size 16. 
 These frames would look like,
@@ -205,12 +218,12 @@ Default mapping for the three loop program without unrolling would be,
 | 0<sub>0</sub> 1<sub>0</sub> 2<sub>0</sub> 3<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 8<sub>0</sub> 9<sub>0</sub> 10<sub>0</sub> 11<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 2<sub>1</sub> 3<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> 8<sub>1</sub> 9<sub>1</sub> 10<sub>1</sub> 11<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |  
 | -------- |  
 
-Considering _p8_ only, we know it needs interleaving. To be more general, we need to partition into two in columns (j is the lowest loop, so interleaved by _p7_/_p8_= 2), leading to a memory like this,
+Considering _p8_ only, we know it needs interleaving. To be more general, we need to partition into two in columns (j is the lowest loop, so interleaved by _v_/_p8_= 2), leading to a memory like this,
 
 | 0<sub>0</sub> 1<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 8<sub>0</sub> 9<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> 8<sub>1</sub> 9<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> |  2<sub>0</sub> 3<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 10<sub>0</sub> 11<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 2<sub>1</sub> 3<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> 10<sub>1</sub> 11<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |
 | -------- | -------- |  
 
-Considering _p6_ only, i.e. blockwise partitioning, we need to partition in terms of rows like (interleaved by _p7_*_p5_/_p6_= 8),  
+Considering _p6_ only, i.e. blockwise partitioning, we need to partition in terms of rows like (interleaved by _w_/_p6_= 8),  
 
 | 0<sub>0</sub> 1<sub>0</sub> 2<sub>0</sub> 3<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 2<sub>1</sub> 3<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> | 8<sub>0</sub> 9<sub>0</sub> 10<sub>0</sub> 11<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 8<sub>1</sub> 9<sub>1</sub> 10<sub>1</sub> 11<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |  
 | -------- | -------- |  
@@ -220,3 +233,46 @@ Adding both unroll factors lead to 4 banks, leading to a memory (first interleav
 | 0<sub>0</sub> 1<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> | 2<sub>0</sub> 3<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 2<sub>1</sub> 3<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> | 8<sub>0</sub> 9<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 8<sub>1</sub> 9<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> | 10<sub>0</sub> 11<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 10<sub>1</sub> 11<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |  
 | -------- | -------- | -------- | -------- | 
 
+Now we have the physical mapping and the parameters to do that, 1st decision would be how to extract these parameters from user program. 
+* _p4_, _p6_ and _p8_ are provided as unroll factors
+* _v_= _p7_ or _d3_  
+* _w_= _p5_*_p7_ or _d2_*_d3_  
+
+__For now, we feel the new version is clear as the programmer gets to explicitly say the banking they need.__  
+
+Next decision we need is how to represent implicit and explicit array declarations with multiD arrays.  
+
+For the sake of visualization, this is how explicitly unrolled version would look like with a funky explicit bank in each dimension.  
+
+```
+a: float[32] bank(4);
+
+for (let n' = 0..1) {
+  for (let i' = 0..1) {
+    for (let j' = 0..1) {
+      access( a [[0][n']] [[0][i']] [[0][j']] );
+    }
+  }
+}
+```
+
+However, this is a horrible explicit representation, 
+1. first of all it's not explicit, actual hardware has just 1D arrays as we illustrated earlier
+2. we need banks for each dimension as definition doesn't tell us which dimension to partition in
+3. it's super ugly and confusing 
+
+Alternate version with new array declaration is, 
+
+```
+a: float [2]:[4]bank(2):[4]bank(2);  
+
+for (let n' = 0..1) {
+  for (let i' = 0..1) {
+    for (let j' = 0..1) {
+      access( a [[0]][n'*4 + i'*2 + j'] );
+    }
+  }
+}
+```
+
+This is a better hardware representation, but very difficult for a programmer to figure out which bank and which element. But we would not want programmers to really use this explicit version, unless for really fine control. Therefore, this seems a good enough trade-off. (The above example uses `[[..]]` for banks, which is only a temporary symbol. Other suggestions for explicit banking include `{..}{..}` and why not `{..}[..]`) 
