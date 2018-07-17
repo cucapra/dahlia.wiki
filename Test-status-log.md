@@ -160,5 +160,42 @@ we need a blockwise partitioning. It also shows we need a mechanism to figure ou
 
 ### Need a coherent method to access logically multi-D arrays
 
+Logically multi arrays are extremely useful to FPGA apps. Simple 1D apps are usually trivial enough for GP-CPUs to outperform FPGAs. But CPUs struggle when it comes to complex memory accesses. FPGAs, with the capability to bank memories as they please, allow exploiting spatial locality. Also, it is simpler to index an array as `[i][j]` than always be computing the correct 1D index such as `[i*3+j]`.
 
+However, this representation must be robust enough to handle arbitrary number of dimensions (i.e. map to hardware), and also maintain capabilities we gave for the 1D variant.
+
+In order to capture these requirements, I am considering an example of a 3D array with partial reordering across two dimensions.
+
+```
+a: float[32] bank(4);
+
+for (let n = 0..1) {
+  for (let i = 0..3) unroll 2 {
+    for (let j = 0..3) unroll 2 {
+      access(a[ n*16 + i*4 + j ]);
+    }
+  }
+}
+```
+
+The parameters here are 
+* array size- _p1_  
+* banks- _p2_  
+* number of loop elements- _p3_, _p5_, _p7_
+* largest loop element- _p9_, _p10_, _p11_
+* unroll factors- _p4_, _p6_, _p8_  
+
+* intermediate index multiplier- _v_    
+* largest index multiplier- _w_  
+
+Array mapping is determined by _v_, _w_ and _p4_,_p6_,_p8_  
+
+We'll consider _n_ to be the frames, therefore we have two frames each of size 16. 
+One frame would look like,
+
+
+| 0 1 2 3 |  
+| 4 5 6 7 |  
+| 8 9 10 11 |  
+| 12 13 14 15 |  
 
