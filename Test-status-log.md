@@ -275,4 +275,23 @@ for (let n' = 0..1) {
 }
 ```
 
-This is a better hardware representation, but very difficult for a programmer to figure out which bank and which element. But we would not want programmers to really use this explicit version, unless for really fine control. Therefore, this seems a good enough trade-off. (The above example uses `[[..]]` for banks, which is only a temporary symbol. Other suggestions for explicit banking include `{..}{..}` and why not `{..}[..]`) 
+This is a better hardware representation, but very difficult for a programmer to figure out which bank and which element. But we would not want programmers to really use this explicit version, unless for really fine control. Therefore, this seems a good enough trade-off. (The above example uses `[[..]]` for banks, which is only a temporary symbol. Other suggestions for explicit banking include `{..}{..}` and why not `{..}[..]`)  
+
+Concluding this note, it is of use to jot down translation from implicit access to physical access in HLS for C code generation and explicit access in seashell for type checking.  
+
+```
+a: float [d1]:[d2]bank(b2):[d3]bank(b3); 
+
+for (let n = 0..1) {
+  for (let i = 0..3) unroll p6 {
+    for (let j = 0..3) unroll p8 {
+      access(a[n][i][j]);
+    }
+  }
+}
+```
+
+Implicit access `a[n][i][j]` will be converted to,  
+physical access `a[n*d3*d2 + i*d3 + j]`  
+assuming `b2=p6` and `b3=p8`
+explicit access `a{(i%b2)*b3 + j%b3}[n*(d3/b3)*(d2/b2) + (i/b2)*d3/b3 + j/b3]` (need to verify)  
