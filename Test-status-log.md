@@ -193,9 +193,10 @@ Array mapping is determined by _v_, _w_ and _p4_,_p6_,_p8_
 We'll consider _n_ to be the frames, therefore we have two frames each of size 16. 
 One frame would look like,
 
-
-| 0 1 2 3 |  
-| 4 5 6 7 |  
-| 8 9 10 11 |  
-| 12 13 14 15 |  
+| n=0 | n=1 |  
+| ---- | ---- |  
+| 0 1 2 3 | 0 1 2 3 |  
+| 4 5 6 7 | 4 5 6 7 |  
+| 8 9 10 11 | 8 9 10 11 |  
+| 12 13 14 15 | 12 13 14 15 |  
 
