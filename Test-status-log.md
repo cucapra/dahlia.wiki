@@ -293,5 +293,5 @@ for (let n = 0..1) {
 
 Implicit access `a[n][i][j]` will be converted to,  
 physical access `a[n*d3*d2 + i*d3 + j]`  
-assuming `b2=p6` and `b3=p8`
+assuming `b2=p6` and `b3=p8`  
 explicit access `a{(i%b2)*b3 + j%b3}[n*(d3/b3)*(d2/b2) + (i/b2)*d3/b3 + j/b3]` (need to verify)  
