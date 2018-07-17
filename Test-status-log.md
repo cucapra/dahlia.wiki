@@ -236,7 +236,7 @@ Adding both unroll factors lead to 4 banks, leading to a memory (first interleav
 Now we have the physical mapping and the parameters to do that, 1st decision would be how to extract these parameters from user program. 
 * _p4_, _p6_ and _p8_ are provided as unroll factors
 * _v_= _p7_ or _d3_  
-* _w_= _p5_*_p7_ or _d2_*_d3_  
+* _w_= _p5_\*_p7_ or _d2_\*_d3_  
 
 __For now, we feel the new version is clear as the programmer gets to explicitly say the banking they need.__  
 
