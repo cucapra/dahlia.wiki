@@ -205,14 +205,18 @@ Default mapping for the three loop program without unrolling would be,
 | 0<sub>0</sub> 1<sub>0</sub> 2<sub>0</sub> 3<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 8<sub>0</sub> 9<sub>0</sub> 10<sub>0</sub> 11<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 2<sub>1</sub> 3<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> 8<sub>1</sub> 9<sub>1</sub> 10<sub>1</sub> 11<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |  
 | -------- |  
 
-Considering _p8_ only, we know it needs interleaving. To be more general, we need to partition into two in columns (j is the lowest loop, so interleaved by _p7_/_p8_), leading to a memory like this,
+Considering _p8_ only, we know it needs interleaving. To be more general, we need to partition into two in columns (j is the lowest loop, so interleaved by _p7_/_p8_= 2), leading to a memory like this,
 
 | 0<sub>0</sub> 1<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 8<sub>0</sub> 9<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> 8<sub>1</sub> 9<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> |  2<sub>0</sub> 3<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 10<sub>0</sub> 11<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 2<sub>1</sub> 3<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> 10<sub>1</sub> 11<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |
 | -------- | -------- |  
 
-Considering _p6_ only, i.e. blockwise partitioning, we need to partition in terms of rows like,  
+Considering _p6_ only, i.e. blockwise partitioning, we need to partition in terms of rows like (interleaved by _p7_*_p5_/_p6_= 8),  
 
 | 0<sub>0</sub> 1<sub>0</sub> 2<sub>0</sub> 3<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 2<sub>1</sub> 3<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> | 8<sub>0</sub> 9<sub>0</sub> 10<sub>0</sub> 11<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 8<sub>1</sub> 9<sub>1</sub> 10<sub>1</sub> 11<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |  
 | -------- | -------- |  
 
-Adding both unroll factors lead to 4 banks
+Adding both unroll factors lead to 4 banks, leading to a memory (first interleave by 8 to two banks, then interleave each by 2),
+
+| 0<sub>0</sub> 1<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> | 2<sub>0</sub> 3<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 2<sub>1</sub> 3<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> | 8<sub>0</sub> 9<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 8<sub>1</sub> 9<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> | 10<sub>0</sub> 11<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 10<sub>1</sub> 11<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |  
+| -------- | -------- | -------- | -------- | 
+
