@@ -277,6 +277,8 @@ for (let n' = 0..1) {
 
 This is a better hardware representation, but very difficult for a programmer to figure out which bank and which element. But we would not want programmers to really use this explicit version, unless for really fine control. Therefore, this seems a good enough trade-off. (The above example uses `[[..]]` for banks, which is only a temporary symbol. Other suggestions for explicit banking include `{..}{..}` and why not `{..}[..]`)  
 
+__Therefore, we think maintaining this explicit access is prudent.__
+
 Concluding this note, it is of use to jot down translation from implicit access to physical access in HLS for C code generation and explicit access in seashell for type checking.  
 
 ```
