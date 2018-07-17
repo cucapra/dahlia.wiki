@@ -191,7 +191,7 @@ The parameters here are
 Array mapping is determined by _v_, _w_ and _p4_,_p6_,_p8_  
 
 We'll consider _n_ to be the frames, therefore we have two frames each of size 16. 
-One frame would look like,
+These frames would look like,
 
 | n=0 | n=1 |  
 | ---- | ---- |  
@@ -200,3 +200,7 @@ One frame would look like,
 | 8 9 10 11 | 8 9 10 11 |  
 | 12 13 14 15 | 12 13 14 15 |  
 
+Default mapping for the three loop program without unrolling would be,
+
+| 0<sub>0</sub> 1<sub>0</sub> 2<sub>0</sub> 3<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 8<sub>0</sub> 9<sub>0</sub> 10<sub>0</sub> 11<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 2<sub>1</sub> 3<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> 8<sub>1</sub> 9<sub>1</sub> 10<sub>1</sub> 11<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |  
+| -------- |
