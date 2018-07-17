@@ -216,6 +216,7 @@ There is a concern over the inconsistency of this: the explicit array access res
  - [ ] Come up with multi D implicit access representation
  - [ ] Adding mux capability to seashell
  - [ ] Come up with some mux examples  
- - [x] More descriptive error messages
+ - [x] More descriptive error messages  
+ - [ ] Type check for invalid access beyond array size?
 
 ## Stage 3: Convolution
