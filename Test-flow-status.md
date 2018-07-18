@@ -219,6 +219,7 @@ There is a concern over the inconsistency of this: the explicit array access res
 ## Stage *: Multiplexing
  - [ ] Adding mux capability to seashell  
  - [ ] Come up with some mux examples  
+       - How about linear search and binary search?
 
 ## Things of interest
  - [x] More descriptive error messages  
