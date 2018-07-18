@@ -343,7 +343,48 @@ for (let i = 0..7) unroll 2 {
 }
 ```
 
-This is a very bad example, for one we don't need an if condition here, and even then it is possible unroll 2 would reflect in a different array banking which will be needed to make this useful. Disregarding this is a bad program, this example is only to consider a valid design where unroll > banking.  
+This is a very bad example, for one we don't need an if condition here, and even then it is possible unroll 2 would reflect in a different array banking which will be needed to make this useful. Disregarding the fact that this is a bad program, this example is only to consider a valid design where unroll > banking.  
 
 ### Concerning muxes  
+
+Summarizing notes on slack from Adrian, the key idea of a MUX/DEMUX is to accept a dynamic signal as a select and use it to forward a selected data line (Multiplex) or forward data to a selected output (Demultiplex). A general representation of it, taken from the slack thread is, `function mymux(i: int) { return mux(i) {expr1}{expr2}{expr3} }`.  
+
+However, it is handy to come up with a version which could access an arbitrary memory bank, essentially in an expression like `A[i]` where `A` is partitioned in terms of `i`. We can write this as, (again from slack thread) 
+```
+# writing in general representation
+function Am(i: int) { return mux(i) {A[0]}{A[1]}{A[2]}{A[3]} }
+
+# simplify with the prior knowledge of # of banks
+function Am(i: int) { return mux(i) {A[i]} }
+
+# simplifying this to a banked array template
+mux n Am(A);
+```
+One thing to consider regardless of the general or array specific version is how to use this as a mux and demux. Adrian suggests muxes to be used both as 'lvalues' and 'rvalues'. [lvalues and rvalues](https://msdn.microsoft.com/en-us/library/f90831hc.aspx). This might result in following expressions being correcly identified as a mux or a demux.  
+
+```
+a: float[10] bank(5);
+mux 5 Am(A)
+mux 5 Adm(A)
+
+for (let i = 0..4) {
+  for (let j = 0..1) {
+# mux on A selects the correct input and send only that to c
+    c = Am(A[i][j]);
+    d = c*10 +7;
+# demux on A takes the input and selects the correct output to go to
+    Adm(A[i][j]) = d;
+  }
+}
+```
+
+### Examples for muxes  
+
+We already considered one example of muxes with arbitrary access to banks. Another common example is if conditions.  
+
+Linear search  
+
+Binary search  
+
+### Multiple writes with lvalue and rvalue  
 
