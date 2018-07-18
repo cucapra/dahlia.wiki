@@ -228,13 +228,13 @@ Considering _b2_ only, i.e. blockwise partitioning, we need to partition in term
 | 0<sub>0</sub> 1<sub>0</sub> 2<sub>0</sub> 3<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 2<sub>1</sub> 3<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> | 8<sub>0</sub> 9<sub>0</sub> 10<sub>0</sub> 11<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 8<sub>1</sub> 9<sub>1</sub> 10<sub>1</sub> 11<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |  
 | -------- | -------- |  
 
-Adding both unroll factors lead to 4 banks, leading to a memory (first interleave by 8 to two banks, then interleave each by 2),
+Adding both unroll factors lead to needing 4 banks, leading to a memory (first interleave by 8 to two banks, then interleave each by 2),
 
 | 0<sub>0</sub> 1<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> | 2<sub>0</sub> 3<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 2<sub>1</sub> 3<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> | 8<sub>0</sub> 9<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 8<sub>1</sub> 9<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> | 10<sub>0</sub> 11<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 10<sub>1</sub> 11<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |  
 | -------- | -------- | -------- | -------- | 
 
 Now we have the physical mapping and the parameters to do that, 1st decision would be how to extract these parameters from user program. 
-* _b1_, _b2_ and _b3_ are provided as unroll factors
+* _b1_, _b2_ and _b3_ are provided bank factors
 * _v_= (_p7_ or) _d3_  
 * _w_= (_p5_\*_p7_ or) _d2_\*_d3_  
 
