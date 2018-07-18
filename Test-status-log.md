@@ -299,4 +299,51 @@ explicit access `a{(i%b2)*b3 + j%b3}[n*(d3/b3)*(d2/b2) + (i/b2)*d3/b3 + j/b3]` (
 
 * I went through the example with the assumption `b1=p4`, `b2=p6` and `b3=p8`. But it seems to me I needn't worry about the unroll factors but use the banking factor for partitioning and translation. Unrolling factor should just be 'safe' from a hardware perspective. Example is altered accordingly.  
 
- 
+## 2018 July 18th
+
+### Examples where unroll factor can deviate from array partitioning  
+
+This probably needs more thought, but it should be valid to partition an array more than it's unroll factor, i.e. unrolling should probably be less than the bank factor as each unroll would need a dedicated RW port. A possible example for this,
+
+```
+a: float [8] bank(2); 
+for (let i = 0..3) {
+    access(a[i] + a[i+4]);
+}
+```
+unrolling this would be independent of this access,
+
+```
+a: float [8] bank(8); 
+for (let i = 0..3) unroll 4 {
+    access(a[i] + a[i+4]);
+}
+```
+
+A version like this could also be similarly mapped to hardware, but I need to check how smart the compiler can be to do it without any muxing,
+
+```
+a: float [10] bank(2); 
+for (let i = 0..7) {
+    access(a[i] + a[i+1]);
+}
+```
+
+Note array `a` only has 9 elements but I'm specifying it larger to have a symmetric partition for now.  
+
+An attempt to humor an example with more unroll than banking required,
+
+```
+a: float [4], b: float [4]; 
+for (let i = 0..7) unroll 2 {
+  if (i%2==0)
+    access(a[i/2]);
+  else 
+    access(b[i/2]);
+}
+```
+
+This is a very bad example, for one we don't need an if condition here, and even then it is possible unroll 2 would reflect in a different array banking which will be needed to make this useful. Disregarding this is a bad program, this example is only to consider a valid design where unroll > banking.  
+
+### Concerning muxes  
+
