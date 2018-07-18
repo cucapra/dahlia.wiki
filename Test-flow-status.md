@@ -211,12 +211,18 @@ There is a concern over the inconsistency of this: the explicit array access res
  - [ ] Fuzziest goal: how to write a good matrix multiplication in Seashell
       - [ ] ~Intermediate step to come up with a hybrid loop~ 
       - [x] Replacement for hybrid loop with an exception of variable array access for totally unrolled loops
- - [ ] Comments
  - [ ] Change syntax for physical access
  - [ ] Come up with multi D implicit access representation
- - [ ] Adding mux capability to seashell
- - [ ] Come up with some mux examples  
- - [x] More descriptive error messages  
- - [ ] Type check for invalid access beyond array size?
 
 ## Stage 3: Convolution
+
+## Stage *: Multiplexing
+ - [ ] Adding mux capability to seashell  
+ - [ ] Come up with some mux examples  
+
+## Things of interest
+ - [x] More descriptive error messages  
+ - [ ] Comments
+ - [ ] Type check for invalid access beyond array size?
+ 
+ 
