@@ -218,12 +218,12 @@ Default mapping for the three loop program without unrolling would be,
 | 0<sub>0</sub> 1<sub>0</sub> 2<sub>0</sub> 3<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 8<sub>0</sub> 9<sub>0</sub> 10<sub>0</sub> 11<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 2<sub>1</sub> 3<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> 8<sub>1</sub> 9<sub>1</sub> 10<sub>1</sub> 11<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |  
 | -------- |  
 
-Considering _p8_ only, we know it needs interleaving. To be more general, we need to partition into two in columns (j is the lowest loop, so interleaved by _v_/_p8_= 2), leading to a memory like this,
+Considering _b3_ only, we know it needs interleaving. To be more general, we need to partition into two in columns (j is the lowest loop, so interleaved by _v_/_b3_= 2), leading to a memory like this,
 
 | 0<sub>0</sub> 1<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 8<sub>0</sub> 9<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> 8<sub>1</sub> 9<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> |  2<sub>0</sub> 3<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 10<sub>0</sub> 11<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 2<sub>1</sub> 3<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> 10<sub>1</sub> 11<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |
 | -------- | -------- |  
 
-Considering _p6_ only, i.e. blockwise partitioning, we need to partition in terms of rows like (interleaved by _w_/_p6_= 8),  
+Considering _b2_ only, i.e. blockwise partitioning, we need to partition in terms of rows like (interleaved by _w_/_b2_= 8),  
 
 | 0<sub>0</sub> 1<sub>0</sub> 2<sub>0</sub> 3<sub>0</sub> 4<sub>0</sub> 5<sub>0</sub> 6<sub>0</sub> 7<sub>0</sub> 0<sub>1</sub> 1<sub>1</sub> 2<sub>1</sub> 3<sub>1</sub> 4<sub>1</sub> 5<sub>1</sub> 6<sub>1</sub> 7<sub>1</sub> | 8<sub>0</sub> 9<sub>0</sub> 10<sub>0</sub> 11<sub>0</sub> 12<sub>0</sub> 13<sub>0</sub> 14<sub>0</sub> 15<sub>0</sub> 8<sub>1</sub> 9<sub>1</sub> 10<sub>1</sub> 11<sub>1</sub> 12<sub>1</sub> 13<sub>1</sub> 14<sub>1</sub> 15<sub>1</sub> |  
 | -------- | -------- |  
@@ -234,9 +234,9 @@ Adding both unroll factors lead to 4 banks, leading to a memory (first interleav
 | -------- | -------- | -------- | -------- | 
 
 Now we have the physical mapping and the parameters to do that, 1st decision would be how to extract these parameters from user program. 
-* _p4_, _p6_ and _p8_ are provided as unroll factors
-* _v_= _p7_ or _d3_  
-* _w_= _p5_\*_p7_ or _d2_\*_d3_  
+* _b1_, _b2_ and _b3_ are provided as unroll factors
+* _v_= (_p7_ or) _d3_  
+* _w_= (_p5_\*_p7_ or) _d2_\*_d3_  
 
 __For now, we feel the new version is clear as the programmer gets to explicitly say the banking they need.__  
 
@@ -295,5 +295,8 @@ for (let n = 0..1) {
 
 Implicit access `a[n][i][j]` will be converted to,  
 physical access `a[n*d3*d2 + i*d3 + j]`  
-assuming `b2=p6` and `b3=p8`  
 explicit access `a{(i%b2)*b3 + j%b3}[n*(d3/b3)*(d2/b2) + (i/b2)*d3/b3 + j/b3]` (need to verify)  
+
+* I went through the example with the assumption `b1=p4`, `b2=p6` and `b3=p8`. But it seems to me I needn't worry about the unroll factors but use the banking factor for partitioning and translation. Unrolling factor should just be 'safe' from a hardware perspective. Example is altered accordingly.  
+
+ 
