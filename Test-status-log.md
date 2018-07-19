@@ -383,8 +383,36 @@ for (let i = 0..4) {
 We already considered one example of muxes with arbitrary access to banks. Another common example is if conditions.  
 
 Linear search  
+```
+a: float[100] bank(5);
+let float b = 20;
+let out = 100;
+for (let i = 0..99) {
+  if(A[i]==b) { 
+    out := i;
+    i := 100;
+  }
+}
+```
 
 Binary search  
+```
+a: float[100] bank(5);
+let float b = 20;
+let L = 0;
+let R= 99;
+let i= 0;
+let out= 100;
+while (L<=R){
+  i:= (L+R)/2;
+  if(A[i]<b)
+    L:= i+1;
+  else if(A[i]>b)
+    R:= i-1;
+  else
+    out= i;
+}
+```
 
 ### Multiple writes with lvalue and rvalue  
 
