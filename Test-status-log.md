@@ -388,3 +388,4 @@ Binary search
 
 ### Multiple writes with lvalue and rvalue  
 
+After getting to know a type system can be aware of [lvalues and rvalues](https://msdn.microsoft.com/en-us/library/f90831hc.aspx), I'm curious if this can be used to treat memory reads and writes differently. Adrian said on slack, 'maybe the type of writable memories could be “consumed” from the context differently depending on whether it’s used as an lvaue or an rvalue'.
