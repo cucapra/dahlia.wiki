@@ -416,4 +416,82 @@ while (L<=R){
 
 ### Multiple writes with lvalue and rvalue  
 
-After getting to know a type system can be aware of [lvalues and rvalues](https://msdn.microsoft.com/en-us/library/f90831hc.aspx), I'm curious if this can be used to treat memory reads and writes differently. Adrian said on slack, 'maybe the type of writable memories could be “consumed” from the context differently depending on whether it’s used as an lvaue or an rvalue'.
+After getting to know a type system can be aware of [lvalues and rvalues](https://msdn.microsoft.com/en-us/library/f90831hc.aspx), I'm curious if this can be used to treat memory reads and writes differently. Adrian said on slack, 'maybe the type of writable memories could be “consumed” from the context differently depending on whether it’s used as an lvaue or an rvalue'.  
+
+### Examples to clarify the differences in multiple access  
+
+Assumption for this note is banking is only done in cyclic interleaving.  
+Let's consider the baseline valid design (we can access multiple banks in parallel),  
+```
+a: float[9] bank(3); c: float[9] bank(3);
+
+for (let i = 0..3) {
+  c[0][i]:= a[0][i];  
+  c[1][i]:= a[1][i];  
+  c[2][i]:= a[2][i];  
+}
+```
+
+We cannot access same bank in parallel due to resource limitation,  
+for read  
+```
+a: float[9] bank(3); c: float[9] bank(3);
+
+for (let i = 0..3) {
+  c[0][i]:= a[i][0];  
+  c[1][i]:= a[i][1];  
+  c[2][i]:= a[i][2];  
+}
+```
+and for write  
+```
+a: float[9] bank(3); c: float[9] bank(3);
+
+for (let i = 0..3) {
+  c[i][0]:= a[0][i];  
+  c[i][1]:= a[1][i];  
+  c[i][2]:= a[2][i];  
+}
+```
+
+We can access same location in a bank for read, it's just more fanout  
+```
+a: float[9] bank(3); c: float[9] bank(3);
+
+for (let i = 0..3) {
+  c[0][i]:= a[i][0];  
+  c[1][i]:= a[i][0];  
+  c[2][i]:= a[i][0];  
+}
+```
+or  
+```
+a: float[9] bank(3); c: float[9] bank(3);
+
+for (let i = 0..3) {
+  c[0][i]:= a[0][i];  
+  c[1][i]:= a[0][i];  
+  c[2][i]:= a[0][i];  
+}
+```
+
+But we cannot access the same element for write, because it is physically impossible to do that, (therefore, hardware would put some Muxes and pick which would go in)  
+```
+a: float[9] bank(3); c: float[9] bank(3);
+
+for (let i = 0..3) {
+  c[i][0]:= a[0][i];  
+  c[i][0]:= a[1][i];  
+  c[i][0]:= a[2][i];  
+}
+```
+or
+```
+a: float[9] bank(3); c: float[9] bank(3);
+
+for (let i = 0..3) {
+  c[0][i]:= a[0][i];  
+  c[0][i]:= a[1][i];  
+  c[0][i]:= a[2][i];  
+}
+```
