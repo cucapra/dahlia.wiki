@@ -503,6 +503,7 @@ for (let i = 0..3) {
 According to [wikipedia](https://en.wikipedia.org/wiki/Reduction_Operator) reduction operation is reducing an array to a single element. It generally defines a reduction operator as an operator,  
   * which can reduce an array to a single element  
   * final result can be obtained from partial tasks created  
+
 with the operation following these requirements,  
   * commutative- `a # b = b # a`  
   * associative- `(a # b) # c = a # (b # c)`  
