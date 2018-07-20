@@ -495,3 +495,94 @@ for (let i = 0..3) {
   c[0][i]:= a[2][i];  
 }
 ```
+
+## 2018 July 20th
+
+### Compute-reduce for Matmul
+
+According to [wikipedia](https://en.wikipedia.org/wiki/Reduction_Operator) reduction operation is reducing an array to a single element. It generally defines a reduction operator as an operator,  
+  * which can reduce an array to a single element  
+  * final result can be obtained from partial tasks created  
+with the operation following these requirements,  
+  * commutative- `a # b = b # a`  
+  * associative- `(a # b) # c = a # (b # c)`  
+
+Commutativity deals with the order of tasks and associativity deals with how to produce partial tasks.  
+
+This works fine with say vvadd,  
+`C= A + B`, as `A + B = B + A`  
+
+but becomes an issue for matrix multiplication  
+where `A * B != B * A`  
+
+The order of the tasks have to be preserved to get the correct result. (I'm not all clear about why this would matter in an HLS example, as order of operators are not changed anyway.)  
+
+Considering an example for HLS,  
+```
+a: float[9] bank(3); 
+let c= 0;
+
+for (let i = 0..8) {
+  c := a[i] + c;  
+}
+```
+
+low complexity hardware would have one adder interating over `a` reading previous copy of `c` as a register.  
+
+Let's consider an unrolled version,  
+```
+a: float[9] bank(3); 
+let c= 0;
+
+for (let i = 0..8) unroll 3 {
+  c := a[i] + c;  
+}
+```
+
+This can have multiple hardware implementations, one could be,  
+```
+a: float[9] bank(3); 
+let c= 0;
+
+for (let i = 0..2) {
+  w1 := a[0][i] + c;  
+  w2 := a[1][i] + w1; 
+  c := a[2][i] + w2; 
+}
+```
+
+as is evident from this hardware description `w1` and `w2` create data dependencies and prevent running all 3 expressions in parallel. We'll get a benefit from not using the register, but it'll still be asynchronously sequential.  
+
+Another implementation would be,  
+```
+a: float[9] bank(3); 
+let c= 0;
+
+for (let i = 0..2) {
+  w1 := a[0][i] + c;  
+  w2 := a[1][i] + a[2][i]; 
+  c :=  w1 + w2; 
+}
+```
+This still has the same dependencies, but the first two expressions can run in parallel completing the operation in 2 hardware unit cycles than 3 from the previous example.  
+
+Neither of these versions worries about the feedback loop due to c. Depending on the operation, which here all we care about is the addition of all elements in `a`, we can rewrite this as, 
+```
+a: float[9] bank(9);
+b: float[3] bank(3); 
+let c= 0;
+
+for (let i = 0..0) {
+  b[0][0] := a[0][0] + a[1][0] + a[2][0]; 
+  b[1][0] := a[3][0] + a[4][0] + a[5][0]; 
+  b[2][0] := a[6][0] + a[7][0] + a[8][0]; 
+}
+
+for (let i = 0..0) {
+  c := b[0][0] + b[1][0] + b[2][0];  
+}
+```
+
+This version needs 4 hardware unit cycles to complete, same as what it would take for a maximum parallel version similar to prior examples. This would take 8 adders, one less from other version, but more importantly, we don't have the feedback loop anymore.  
+
+Picking which version to implement seems like a tradeoff. It'll be interesting to see what HLS makes of all this.  
