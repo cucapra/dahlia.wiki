@@ -7,6 +7,8 @@ This page describes the behavior and syntax of Seashell.
 - [Assignment](#assignment)  
 - [Functions](#functions)
 - [Arrays](#arrays)
+  + [Physical Access](#physical)
+  + [Logical Access](#logical)
 - [Loops](#loops)
 - [Multiplexers](#multiplexers)
 <a name="headers"/>
