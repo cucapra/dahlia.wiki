@@ -8,6 +8,7 @@ This page describes the behavior and syntax of Seashell.
 - [Functions](#functions)
 - [Arrays](#arrays)
 - [Loops](#loops)
+- [Multiplexers](#multiplexers)
 <a name="headers"/>
 
 ## Types
@@ -58,40 +59,17 @@ Currently arrays cannot be explicitly declared: they are passed in as function a
 
 ### Access
 
-There are **two** ways to access arrays in Seashell: _implicitly_ and _explicitly_.
+There are **two** ways to access arrays in Seashell: _physically_ and _logically_.
 
-#### Explicit Access
+### Physical Array Access
 
-To access an array explicitly, you must supply the bank of the memory as well as an index into this bank. In the following example, array `a` is of size 9, and has a banking factor of 3.
-```
-for (let i = 0..9) {
-  let x = a[0][i];
-  let y = a[1][i];
-  let z = a[2][i];
-}
-```
-
-In general, the bank accessor must be **static**. This means it should be a static int, usually. Another way to specify a bank accessor is with a loop variable in a **completely unrolled loop**. In the following example, `i` is an index type with completely static information, no dynamic; therefore it's a legal program.
+To physically access an array, you need to supply the bank you'd like to access, and then an index into this bank. The syntax looks like this:
 
 ```
-for (let i  = 0..9) unroll 10 {
-
-  let x = a[i][0];
-
-}
+array_name{bank_number}[index_into_bank]
 ```
 
-You'll be able to use a dynamic value when the **mux** feature is implemented.
-
-#### Implicit Access
-
-To implicitly access an array, you must use an unrolled loop (see [loops](#loops)). In the following example, array `a` is of size 10, and has a banking factor of 5. With this loop, we are able to index into every bank at once. In the first iteration we'll access the first element in each bank, and in the second and final iteration we'll access the second.
-
-```
-for (let i = 0..10) unroll 5 {
-  access(a[i]);
-}
-```
+In general, `bank_number` should be a **static** integer, if you don't want any multiplexing. If you want to use multiplexing to dynamically select a bank, you must explicitly declare so. See the section on [mulitiplexing](#multiplexers) for more information.
 
 #### Constraints on Array Accesses
 
@@ -115,3 +93,27 @@ for (let i = 0..9) unroll 3 {
 ```
 
 The `unroll` keyword will influence the type of `i`; indeed, it will become a special index type with a static component and a dynamic component - it'll represent multiple values simultaneously. See the [access](#access) section for information on its usage.
+
+## Multiplexers
+
+You can use multiplexers to dynamically select banks in a memory. You must first declare a multiplexer, using syntax like this:
+
+```
+mux 5 mux_name(array_name);
+```
+
+Here, `5` is the number of input lines in the mux. You can then dynamically access banks in `array_name` using any kind of access you like.
+
+For example, physical access:
+```
+for (let i = 0..4) {
+  mux_name{i}[0] := 5;
+}
+```
+
+Or logical access (where otherwise you'd need to use an [index](#index) type with static information):
+```
+for (let i = 0..4) {
+  mux_name[i] := 5;
+}
+```
