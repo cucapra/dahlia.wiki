@@ -594,4 +594,10 @@ Picking which version to implement seems like a tradeoff. It'll be interesting t
 
 The note on [Adrian's blog](http://adriansampson.net/notes/xx202q11p89g/) provide an intro to index types. 
 
+<!---
+represents this set of numbers:
+
 $$\\{ s + |l_s..h_s| \times d ~|~ s \in l_s..h_s\\}$$
+
+**Example.**
+--->
