@@ -587,3 +587,11 @@ for (let i = 0..0) {
 This version needs 4 hardware unit cycles to complete, same as what it would take for a maximum parallel version similar to prior examples. This would take 8 adders, one less from other version, but more importantly, we don't have the feedback loop anymore.  
 
 Picking which version to implement seems like a tradeoff. It'll be interesting to see what HLS makes of all this.  
+
+## 2018 July 26th 
+
+### Multi D index types
+
+The note on [Adrian's blog](http://adriansampson.net/notes/xx202q11p89g/) provide an intro to index types. 
+
+$$\\{ s + |l_s..h_s| \times d ~|~ s \in l_s..h_s\\}$$
