@@ -12,7 +12,7 @@
 [syntax]: https://github.com/cucapra/seashell/wiki/Seashell-Syntax
 [docs]: https://github.com/cucapra/seashell/tree/master/docs
 [support]: https://github.com/cucapra/seashell/wiki/Test-status-log
-[fuzzy]:
+[fuzzy]: https://github.com/cucapra/seashell/wiki/Test-status-log
 [status]: https://github.com/cucapra/seashell/wiki/Test-flow-status
 [install]: https://github.com/cucapra/seashell
 [examples]: https://github.com/cucapra/seashell/tree/master/examples/docs
