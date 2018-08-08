@@ -26,7 +26,7 @@ We would like a mechanism to enforce the property that we can either read many t
 
 ### Tasks:
  - [ ] 1️⃣ 🚧 Design type rules and document in our notes.
- - [ ] 1️⃣ 💻 Implement explicit read/write capability language construct.
+ - [ ] 1️⃣ 💻 Implement explicit [read/write capability](#read-write-problem) language construct.
  - [ ] 2️⃣ 🚧 Design desugaring rules from normal Seashell read/writes to our explicit read/write capability types.
 
 ## Multiplexing
