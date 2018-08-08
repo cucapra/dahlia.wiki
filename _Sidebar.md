@@ -1,4 +1,4 @@
-# My menu
+# Menu
 * [Home][home]
 * [Seashell syntax][syntax]
 * [Seashell documentation][docs]
