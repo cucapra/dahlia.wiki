@@ -56,4 +56,4 @@ These items will likely be expanded into their own sections in the future.
 
 ## Miscellaneous 
 These items don't fit into any particular section.
- - [ ] 💻 Unify integers, static integers, and index types. **Note**: this will affect the fully-unrolled index type rule implementation we have.
+ - [ ] 1️⃣ 💻 Unify integers, static integers, and index types. **Note**: this will affect the fully-unrolled index type rule implementation we have.
