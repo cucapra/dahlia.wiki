@@ -40,7 +40,7 @@ We would like to create a mechanism for programmers to explicitly specify muxing
 We would like to implement enough features to make a convolution expressible as a Seashell program.
 
 ### Dependencies:
- - 1️⃣ 💻 Finish multidimensional array access with index types.
+ - 1️⃣ 💻 Finish [multidimensional array access](#multidimensional-array-access) with index types.
  - 1️⃣ 💻 Implement read/write capability constructs, either with or without the desugaring.
  - 1️⃣ 💻 Write a working `mmult`.
 
