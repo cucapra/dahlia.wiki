@@ -52,3 +52,4 @@ These items will likely be expanded into their own sections in the future.
  - 3️⃣ 🚧 Compute-reduce.
  - 3️⃣ 🚧 Polymorphism and inference.
  - 2️⃣ 🚧 Clarify operations on index types.
+ - 2️⃣ 🚧 Create Seashell tutorial in our notes with examples of legal and illegal programs.
