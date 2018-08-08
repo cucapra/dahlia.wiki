@@ -26,7 +26,7 @@ We would like a mechanism to enforce the property that we can either read many t
 
 ### Tasks:
  - [ ] 1️⃣ 🚧 Design type rules and document in our notes.
- - [ ] 1️⃣ 💻 Implement explicit [read/write capability](#read-write-problem) language construct.
+ - [ ] 1️⃣ 💻 Implement explicit read/write capability language construct.
  - [ ] 2️⃣ 🚧 Design desugaring rules from normal Seashell read/writes to our explicit read/write capability types.
 
 ## Multiplexing
@@ -41,7 +41,7 @@ We would like to implement enough features to make a convolution expressible as 
 
 ### Dependencies:
  - 1️⃣ 💻 Finish [multidimensional array access](#multidimensional-array-access) with index types.
- - 1️⃣ 💻 Implement read/write capability constructs, either with or without the desugaring.
+ - 1️⃣ 💻 Implement [read/write capability](#read-write-problem) constructs, either with or without the desugaring.
  - 1️⃣ 💻 Write a working `mmult`.
 
 ### Tasks:
