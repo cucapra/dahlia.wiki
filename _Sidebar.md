@@ -13,6 +13,6 @@
 [docs]: https://github.com/cucapra/seashell/tree/master/docs
 [support]: https://github.com/cucapra/seashell/wiki/logs
 [fuzzy]: https://github.com/cucapra/seashell/wiki/logs
-[status]: https://github.com/cucapra/seashell/wiki/Test-flow-status
+[status]: https://github.com/cucapra/seashell/wiki/Project-roadmap
 [install]: https://github.com/cucapra/seashell
 [examples]: https://github.com/cucapra/seashell/tree/master/examples/docs
