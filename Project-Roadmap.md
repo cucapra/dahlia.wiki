@@ -53,7 +53,7 @@ These items will likely be expanded into their own sections in the future.
  - [ ] 3️⃣ 🚧 Polymorphism and inference.
  - [ ] 2️⃣ 🚧 Clarify operations on index types.
  - [ ] 2️⃣ 🚧 Create Seashell tutorial in our notes with examples of legal and illegal programs.
- - [ ] 3️⃣ 💻 Write a language service for Seashell.
+ - [X] 3️⃣ 💻 Write a language service for Seashell.
 
 ## Miscellaneous 
 These items don't fit into any particular section.
