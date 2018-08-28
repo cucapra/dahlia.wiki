@@ -2,7 +2,7 @@ Welcome to the Seashell wiki! This contains mostly internal notes about new idea
 
 Following list is a catalogue of all existing seashell documents and the niche filled by each,
 1. [Introduction to Seashell](https://capra.cs.cornell.edu/seashell/docs/seashellintro.html)
-   - (internal as of now) What is Seashell, why it is developed, some supporting literature and what features it supports
+   - (external/ incomplete) What is Seashell, why it is developed, some supporting literature and what features it supports
 2. [Syntax and Semantics](https://github.com/cucapra/seashell/wiki/Seashell-Syntax)
    - (internal as of now) How to program in Seashell and what it means
 3. [Error messages](https://github.com/cucapra/seashell/wiki/Seashell-Error-Messages)
@@ -17,3 +17,5 @@ Following list is a catalogue of all existing seashell documents and the niche f
    - (internal) Temporary notes intended as logs and implementation aids
 8. [Roadmap](https://github.com/cucapra/seashell/wiki/Project-roadmap)
    - (internal)
+9. [Hardware programming 101]()
+   - (external) Tutorial on how to write hardware from scratch using seashell, Vivado backend and Xilinx Zed board.
