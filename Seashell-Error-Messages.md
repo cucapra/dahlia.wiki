@@ -1,0 +1,1 @@
+This document lists all Seashell error messages, what each means, what would trigger each message, an example program for such an error and known issues with each message
