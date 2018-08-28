@@ -1,10 +1,11 @@
 # Menu
 * [Home][home]
 * [Seashell syntax][syntax]
+* [Seashell errors][errors]
 * [Seashell documentation][docs]
   * [Installation][install]
-* [Supportive notes][support]
-* [Fuzzy notes][fuzzy]
+  * [Supportive notes][support]
+  * [Fuzzy notes][fuzzy]
 * [Project status][status]
   * [Examples][examples]
 
@@ -16,3 +17,4 @@
 [status]: https://github.com/cucapra/seashell/wiki/Project-roadmap
 [install]: https://github.com/cucapra/seashell
 [examples]: https://github.com/cucapra/seashell/tree/master/examples/docs
+[errors]: https://github.com/cucapra/seashell/wiki/Seashell-Error-Messages
