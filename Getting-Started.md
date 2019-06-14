@@ -1,0 +1,55 @@
+# Introduction Review
+This page is written as an aid for the docs with additional information valuable to someone first learning the language.
+
+## Overview
+"Fuse is a programming language for designing hardware accelerators. It provides abstractions that guarantee hardware realizability after type checking."
+
+This guarantee implies that the language is friendlier with hardware.  This means that the language works more with the hardware instead of acting as an emulation of C, and it should be synthesizable in hardware.
+
+While you are coding, a practical implication of this goal is that you cannot reference the element at the same time.  To avoid this problem, you can use the "---" tool discussed later.
+
+# Language Constructs
+### Constants
+The currently available types: 
+* **sized integers** are similar to standard integers where "x" is the number of bits, can be in decimal, octal, and hexadecimal.  They are sized, which means that you can either define the size or let the computer infer the correct size.
+* **booleans** are either true or false, not 1 or 0 and declared as a bool, such as `decl a: bool`
+* **floats** are standard floating point numbers, but doubles are not yet enabled
+
+### Arrays 
+Array operation is fairly standard, and you can initialize them like you would many languages `let arr : float[3] = {0.0, 4.0, 2.0};`.  The arrays are all elements of one type (records are allowed), and multiple dimensional arrays are supported. You would refer to an element using a standard `let two = arr[2];` 
+
+### Records
+The cheatsheet gives good examples of defining records, but it is important to note that the last line is not terminated with a semicolon.
+
+You can access a literal inside a record through `point.x;` (from a point defined on the cheatsheet) however, you cannot overwrite a literal of a record, so you may have to declare a new record. 
+
+### Conditionals
+If statements accept any boolean value or a boolean expression, such as `x = 5`, `2 > 1`, or `false`.
+
+### Loops
+For-loops must have numbers, not variables, as the upper and lower bounds of a function, but while loops are serviceable when using variables as the bounds.
+
+### Sequential composition
+Use `---` whenever trying to interpret access an element repeatedly, such as accessing elements in an array. 
+
+### Let bindings
+All three methods of let binding work well for basic types.
+
+`let <iden>: <type> = <expr>` is how to let bind for literals in a program, such as `let p: point = {x = 0; y = 1};`
+
+`let <iden>: <type>;` is also viable for declaring an unitialized record, such as `let p: point;` 
+
+### Declarations 
+These are the equivalent of the values passed into a program.  
+
+### Functions
+Be careful to place them correctly in the program and remember that they can only modify buffers.  This means that you cannot use them in conditional statements because it expects a boolean value.
+
+
+
+
+
+
+
+
+
