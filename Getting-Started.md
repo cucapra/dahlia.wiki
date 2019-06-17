@@ -35,7 +35,7 @@ Use `---` whenever trying to interpret access an element repeatedly, such as acc
 ### Let bindings
 All three methods of let binding work well for basic types.
 
-`let <iden>: <type> = <expr>` is how to let bind for literals in a program, such as `let p: point = {x = 0; y = 1};`
+`let <iden>: <type> = <expr>` is how to let bind for literals in a record, such as `let p: point = {x = 0; y = 1};`
 
 `let <iden>: <type>;` is also viable for declaring an unitialized record, such as `let p: point;` 
 
