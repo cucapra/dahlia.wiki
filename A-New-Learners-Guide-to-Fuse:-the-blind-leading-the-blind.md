@@ -15,6 +15,8 @@ The currently available types:
 * **booleans** are either true or false, not 1 or 0 and declared as a bool, such as `decl a: bool`
 * **floats** are standard floating point numbers, but doubles are not yet enabled
 
+You can cast between floats and integers.  `(y as float) + x` is how to add an integer `y` and a float `x`.  `(x as bit<32>` also works, but it will raise a warning about losing precision.
+
 ### Arrays 
 Array operation is fairly standard, and you can initialize them like you would many languages `let arr : float[3] = {0.0, 4.0, 2.0};`.  The arrays are all elements of one type (records are allowed), and multiple dimensional arrays are supported. You would refer to an element using a standard `let two = arr[2];` 
 
