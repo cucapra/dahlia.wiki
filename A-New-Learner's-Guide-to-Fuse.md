@@ -9,7 +9,7 @@ This page is written as an aid for the docs with additional information valuable
 
 This guarantee implies that the language is friendlier with hardware.  This means that the language works more with the hardware instead of acting as an emulation of C, and it should be synthesizable in hardware.
 
-While you are coding, a practical implication of this goal is that you cannot reference the element at the same time.  To avoid this problem, you can use the "---" tool discussed later.
+While you are coding, this goal means that a program does not execute line by line.  To separate parts of the program is to use the `---` tool discussed later.  Another practical implication of this executing is that you cannot reference the element at the same time, such as arrays.  You can use banking (also discussed later) or `---` to solve this problem.
 
 # Language Constructs
 ### Constants
@@ -22,6 +22,8 @@ You can cast between floats and integers.  `(y as float) + x` is how to add an i
 
 ### Arrays 
 Array operation is fairly standard, and you can initialize them like you would many languages `let arr : float[3] = {0.0, 4.0, 2.0};`.  The arrays are all elements of one type (records are allowed), and multiple dimensional arrays are supported. You would refer to an element using a standard `let two = arr[2];` 
+
+Fuse supports banking, which allows the computer to access different parts of the array simultaneously.  The best place in the documentation to find an explanation is [here](https://capra.cs.cornell.edu/seashell/docs/seashellintro.html). 
 
 ### Records
 The cheatsheet gives good examples of defining records, but it is important to note that the last line is not terminated with a semicolon.
