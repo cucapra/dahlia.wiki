@@ -37,7 +37,7 @@ If statements accept any boolean value or a boolean expression, such as `x = 5`,
 For-loops must have numbers, not variables, as the upper and lower bounds of a function, but while loops are serviceable when using variables as the bounds.
 
 ### Sequential composition
-Use `---` whenever trying to interpret access an element repeatedly, such as accessing elements in an array. 
+The code is executed approximately simultaneously, so line by line order (sequential composition) is not followed.  To force sequential composition, use `---`.  Unlike most other items, it does not require a semicolon terminating the line.  The lack of sequential composition can become an issue whenever trying to interpret access an element repeatedly, such as accessing elements in an array. 
 
 ### Let bindings
 All three methods of let binding work well for basic types.
