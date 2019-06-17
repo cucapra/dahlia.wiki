@@ -1,5 +1,8 @@
-# Introduction Review
-This page is written as an aid for the docs with additional information valuable to someone first learning the language.
+# A New Learner's Guide to Fuse
+---
+## The Blind Leading the Blind
+
+This page is written as an aid for the docs with additional information valuable to someone first learning the language.  It is written by a new learner of the language to help clarify the documentation for someone just starting.  
 
 ## Overview
 "Fuse is a programming language for designing hardware accelerators. It provides abstractions that guarantee hardware realizability after type checking."
