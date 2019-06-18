@@ -9,7 +9,7 @@ This page is written as an aid for the docs with additional information valuable
 
 This guarantee implies that the language is friendlier with hardware.  This means that the language works more with the hardware instead of acting as an emulation of C, and it should be synthesizable in hardware.
 
-While you are coding, this goal means that a program does not execute line by line.  To separate parts of the program is to use the `---` tool discussed later.  Another practical implication of this executing is that you cannot reference the element at the same time, such as arrays.  You can use banking (also discussed later) or `---` to solve this problem.
+While you are coding, this goal means that a program does not execute line by line.  To separate parts of the program is to use the `---` tool discussed later.  Another practical implication of this execution is that you cannot reference the element at the same time, such as arrays.  You can use banking (also discussed later) or `---` to solve this problem.
 
 # Language Constructs
 ### Constants
