@@ -23,6 +23,8 @@ You can cast between floats and integers.  `(y as float) + x` is how to add an i
 ### Arrays 
 Array operation is fairly standard, and you can initialize them like you would many languages `let arr : float[3] = {0.0, 4.0, 2.0};`.  The arrays are all elements of one type (records are allowed), and multiple dimensional arrays are supported. You would refer to an element using a standard `let two = arr[2];` 
 
+Be careful with multidimensional arrays.  Individual elements cannot be initialized in the let declaration, so you need to use loops.  You can only reference a single element, not an entire sub-array.   
+
 Fuse supports banking, which allows the computer to access different parts of the array simultaneously.  The best place in the documentation to find an explanation is [here](https://capra.cs.cornell.edu/seashell/docs/seashellintro.html). 
 
 ### Records
