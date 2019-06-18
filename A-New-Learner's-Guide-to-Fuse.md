@@ -4,7 +4,7 @@
 
 This page is written as an aid for the docs with additional information valuable to someone first learning the language.  It is written by a new learner of the language to help clarify the documentation for someone just starting.  
 
-## Overview
+# Overview
 "Fuse is a programming language for designing hardware accelerators. It provides abstractions that guarantee hardware realizability after type checking."
 
 This guarantee implies that the language is friendlier with hardware.  This means that the language works more with the hardware instead of acting as an emulation of C, and it should be synthesizable in hardware.
