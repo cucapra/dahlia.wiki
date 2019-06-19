@@ -20,6 +20,8 @@ The currently available types:
 
 You can cast between floats and integers.  `(y as float) + x` is how to add an integer `y` and a float `x`.  `(x as bit<32>)` also works, but it will raise a warning about losing precision.
 
+Basic math functions (addition, subtraction, division, and multiplication) are available in fuse, but more complicated functions (exponentiation, trigonometry, square root, etc.) are unsupported, at present.
+
 ### Arrays 
 Array operation is fairly standard, and you can initialize them like you would many languages `let arr : float[3] = {0.0, 4.0, 2.0};`.  The arrays are all elements of one type (records are allowed), and multiple dimensional arrays are supported. You would refer to an element using a standard `let two = arr[2];` 
 
