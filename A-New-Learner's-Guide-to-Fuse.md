@@ -23,7 +23,7 @@ You can cast between floats and integers.  `(y as float) + x` is how to add an i
 ### Arrays 
 Array operation is fairly standard, and you can initialize them like you would many languages `let arr : float[3] = {0.0, 4.0, 2.0};`.  The arrays are all elements of one type (records are allowed), and multiple dimensional arrays are supported. You would refer to an element using a standard `let two = arr[2];` 
 
-Be careful with multidimensional arrays.  Individual elements cannot be initialized in the let declaration, so you need to use loops.  You can only reference a single element, not an entire sub-array.   
+Be careful with multidimensional arrays.  Individual elements cannot be initialized in the let declaration, so you need to use loops.  (This `let x: bit<32>[10][10] = {1, 2, 3}` code will fail to compile.)  You can only reference a single element, not an entire sub-array.   
 
 Fuse supports banking, which allows the computer to access different parts of the array simultaneously.  The best place in the documentation to find an explanation is [here](https://capra.cs.cornell.edu/seashell/docs/seashellintro.html). 
 
@@ -54,7 +54,8 @@ These are the equivalent of the values passed into a program.
 ### Functions
 Be careful to place them correctly in the program and remember that they can only modify buffers.  This means that you cannot use them in conditional statements because it expects a boolean value.
 
-
+# Using Fuse
+Much of fuse has changed over its lifetime, ranging from the syntax to the name, so remember that elements could be out of date.  Fuse, the language formerly known as seashell, will continue to change in the future (note to anyone reading this, ask Adrian about his idea to name the language lols), so be careful what information and resources you use.  For example, ignore [this](https://capra.cs.cornell.edu/seashell/) online compiler because, at the time of this writing, it is very outdated.
 
 
 
